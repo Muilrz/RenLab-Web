@@ -448,7 +448,7 @@ button { font: inherit; }
   margin: 28px 0 32px; padding: 18px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius);
   box-shadow: var(--shadow-sm);
 }
-.figure img { margin: 0 auto; border-radius: 6px; cursor: zoom-in; }
+.figure img { margin: 0 auto; border-radius: 6px; cursor: zoom-in; height: auto; }
 .figure.narrow img { max-width: 520px; width: 100%; }
 .figure figcaption { font-size: 13.5px; color: var(--muted); margin-top: 12px; text-align: center; }
 .figure-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -1602,3 +1602,42 @@ html.pt-arrive .reveal { transition: none !important; }
 @media (max-width: 600px) {
   .people-grid.wide .person-photo { width: 100px; min-height: 0; }
 }
+
+/* =========================================================
+   Light / dark toggle (assets/js/theme.js)
+   Follows the system on every visit; the button overrides it for the session.
+   ========================================================= */
+.theme-btn {
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; margin-left: -12px; padding: 0; border: 0; border-radius: 999px; cursor: pointer;
+  color: var(--ink-2);
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 0 0 1px rgba(0, 0, 0, .05), 0 4px 12px -6px rgba(10, 30, 70, .25);
+  transition: transform .4s var(--ease-spring), color .2s ease, background .3s ease;
+}
+.theme-btn:hover { color: var(--ink); background: var(--glass-bg-strong); }
+.theme-btn:active { transform: scale(.9); }
+.theme-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.theme-btn svg { position: absolute; width: 19px; height: 19px; transition: transform .5s var(--ease-spring), opacity .25s ease; }
+.theme-btn .i-sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
+.theme-btn .i-moon { opacity: 1; transform: none; }
+@media (prefers-color-scheme: dark) {
+  .theme-btn { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(255, 255, 255, .08), 0 4px 12px -6px rgba(0, 0, 0, .6); }
+  .theme-btn .i-sun { opacity: 1; transform: none; }
+  .theme-btn .i-moon { opacity: 0; transform: rotate(90deg) scale(.5); }
+}
+.site-header .nav { margin-left: auto; }
+@media (max-width: 960px) {
+  .theme-btn { margin-left: auto; margin-right: -14px; }
+}
+/* Colour cross-fade while switching */
+.theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after {
+  transition-property: background-color, background, color, border-color, box-shadow, fill, stroke !important;
+  transition-duration: .4s !important; transition-timing-function: ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-btn, .theme-btn svg { transition: none; }
+  .theme-switching, .theme-switching * { transition: none !important; }
+}
+.theme-switching .theme-btn svg { transition: transform .5s var(--ease-spring), opacity .25s ease !important; }

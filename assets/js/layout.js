@@ -60,6 +60,7 @@
 
     var toggle = el.querySelector(".nav-toggle");
     var nav = el.querySelector(".nav");
+    if (window.Theme) el.querySelector(".container").insertBefore(window.Theme.button(), toggle);
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open);

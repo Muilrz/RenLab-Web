@@ -40,8 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return s.replace(re, "<mark>$1</mark>");
   }
   function authors(a, q) {
-    // Bold the PI's name in its various spellings.
-    return hl(a, q).replace(/(Bin\s+Ren\*?|B\.\s*Ren\*?)/g, "<b>$1</b>");
+    return hl(a, q);
   }
 
   function item(p, q) {
