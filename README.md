@@ -57,3 +57,11 @@ Member `group` values: `leader` / `faculty` / `postdoc` / `phd` / `master` / `vi
   - To keep the site light, the script scales down oversized images, turns large opaque PNGs into JPGs, and converted the 73 MB GIF (Gallery 2022, "The party in May 2022") to an 11.7 MB animated WebP. The originals are still on the old site.
 - The old site runs on the university's VSB (博达) CMS. To keep publishing through the CMS, this static version can serve as the design reference for templating; if you can host static files directly, upload the whole directory as-is.
 - Alumni personal email addresses (mostly QQ / 163 mailboxes) are no longer shown on the new site. Current members' email addresses are kept.
+
+## 更新后浏览器缓存
+GitHub Pages 让浏览器把 CSS/JS 缓存 10 分钟。所有页面引用这些文件时都带版本号（如 `style.css?v=20261130`）。
+改了 CSS/JS 后，把所有 HTML 里的版本号一起换成新的日期，访客就会立即拿到新文件：
+
+```bash
+sed -i 's/?v=[0-9]*/?v=新日期/g' *.html
+```
