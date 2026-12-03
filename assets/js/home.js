@@ -5,39 +5,11 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---- Carousel ---- */
   var slides = D.slides || [];
   var car = document.getElementById("highlights");
-  var track = car.querySelector(".carousel-track"), dots = car.querySelector(".carousel-dots");
-  track.innerHTML = slides.map(function (s, i) {
+  car.querySelector(".carousel-track").innerHTML = slides.map(function (s, i) {
     return '<div class="carousel-slide"><a href="' + esc(s.link) + '" target="_blank" rel="noopener"><img src="' + esc(s.img) +
       '" alt="Highlight ' + (i + 1) + '"' + (i ? ' loading="lazy"' : "") + "></a></div>";
   }).join("");
-  dots.innerHTML = slides.map(function (_, i) {
-    return '<button role="tab" aria-label="Slide ' + (i + 1) + '" data-i="' + i + '"></button>';
-  }).join("");
-  var idx = 0, timer;
-  function go(i) {
-    idx = (i + slides.length) % slides.length;
-    track.style.transform = "translateX(" + -idx * 100 + "%)";
-    dots.querySelectorAll("button").forEach(function (b, j) {
-      b.classList.toggle("active", j === idx);
-      b.setAttribute("aria-selected", j === idx);
-    });
-  }
-  function auto() { clearInterval(timer); timer = setInterval(function () { go(idx + 1); }, 6000); }
-  dots.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { go(+b.dataset.i); auto(); } });
-  car.querySelectorAll("[data-dir]").forEach(function (b) {
-    b.addEventListener("click", function () { go(idx + +b.dataset.dir); auto(); });
-  });
-  car.addEventListener("mouseenter", function () { clearInterval(timer); });
-  car.addEventListener("mouseleave", auto);
-  var sx = null;
-  car.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
-  car.addEventListener("touchend", function (e) {
-    if (sx === null) return;
-    var dx = e.changedTouches[0].clientX - sx;
-    if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); auto(); }
-    sx = null;
-  });
-  if (slides.length) { go(0); auto(); }
+  S.carousel(car, slides.length);
 
   /* ---- News ---- */
   document.getElementById("home-news").innerHTML = (D.news || []).slice(0, 5).map(function (n) {

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lab Tour · Ren Research Group</title>
   <meta name="description" content="Laboratory facilities and instruments of the Ren Research Group, Xiamen University.">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261204">
-  <script src="assets/js/theme.js?v=20261204"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261205">
+  <script src="assets/js/theme.js?v=20261205"></script>
 </head>
 <body data-page="lab">
   <header id="site-header" class="site-header is-transparent"></header>
@@ -19,13 +19,24 @@
         <div class="crumbs"><a href="index.html">Home</a><span>/</span><span>Lab Tour</span></div>
         <h1>Lab Tour</h1>
         <p>A tour of our laboratories and the Raman, TERS and electrochemical instruments we build and use.</p>
+        <figure class="lab-cover reveal" id="lab-cover" data-zoom></figure>
       </div>
     </section>
 
     <section class="section">
       <div class="container">
-        <div class="section-head reveal"><div><div class="eyebrow">Lab tour</div><h2>Our laboratory</h2></div></div>
-        <div class="mosaic reveal" id="lab-photos"></div>
+        <div class="section-head lab-head reveal"><div><div class="eyebrow">Lab tour</div><h2>Our laboratory</h2></div></div>
+        <div class="carousel lab-carousel reveal" id="lab-photos">
+          <div class="carousel-viewport"><div class="carousel-track"></div></div>
+          <div class="carousel-controls">
+            <div class="carousel-dots" role="tablist" aria-label="Laboratory photos"></div>
+            <div class="carousel-arrows">
+              <span class="carousel-count" aria-live="polite"></span>
+              <button class="icon-btn" data-dir="-1" aria-label="Previous photo"><span data-icon="left"></span></button>
+              <button class="icon-btn" data-dir="1" aria-label="Next photo"><span data-icon="right"></span></button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -38,16 +49,23 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/data/lab.js?v=20261204"></script>
-  <script src="assets/js/layout.js?v=20261204"></script>
+  <script src="assets/data/lab.js?v=20261205"></script>
+  <script src="assets/js/layout.js?v=20261205"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       var S = window.Site, esc = S.esc, D = window.SITE_DATA || {};
       var lab = D.lab || { photos: [], instruments: [] };
 
-      document.getElementById("lab-photos").innerHTML = lab.photos.map(function (src, i) {
-        return '<figure data-zoom><img src="' + esc(src) + '" alt="Laboratory photo ' + (i + 1) + '" loading="lazy"></figure>';
+      if (lab.cover) {
+        document.getElementById("lab-cover").innerHTML = '<img src="' + esc(lab.cover) + '" width="2048" height="1024" alt="Laser beam paths on an optical table in the lab">';
+      }
+
+      var car = document.getElementById("lab-photos"), n = lab.photos.length;
+      car.querySelector(".carousel-track").innerHTML = lab.photos.map(function (src, i) {
+        return '<div class="carousel-slide" data-zoom><img src="' + esc(src) + '" alt="Laboratory photo ' + (i + 1) + '"' + (i ? ' loading="lazy"' : "") + "></div>";
       }).join("");
+      var count = car.querySelector(".carousel-count");
+      S.carousel(car, n, { onChange: function (i) { count.textContent = (i + 1) + " / " + n; } });
 
       var groups = [], byG = {};
       lab.instruments.forEach(function (x) { if (!byG[x.group]) { byG[x.group] = []; groups.push(x.group); } byG[x.group].push(x); });

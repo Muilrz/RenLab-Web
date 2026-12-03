@@ -202,7 +202,8 @@ def main_extra(src):
     d = json.loads(Path(src).read_text(encoding="utf-8"))
     tour = d["res"]["/Lab_tour.htm"]
     lab = {
-        "photos": tour[:10],
+        "cover": tour[10],  # large laser photo shown at the top of the old page
+        "photos": tour[:10],  # the old page's (now broken) slideshow
         "instruments": [
             {"group": g, "name": n, "img": img}
             for (g, n), img in zip(INSTRUMENTS, tour[-len(INSTRUMENTS):])

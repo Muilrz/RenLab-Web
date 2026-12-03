@@ -1,5 +1,6 @@
 window.SITE_DATA = window.SITE_DATA || {};
 window.SITE_DATA.lab = {
+ "cover": "assets/img/lab/a8bb30be04.jpg",
  "photos": [
   "assets/img/lab/b401a03166.jpg",
   "assets/img/lab/86a65c1c6a.jpg",

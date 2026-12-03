@@ -299,9 +299,46 @@
     document.head.appendChild(rules);
   }
 
+  /* Slideshow shared by the home Highlights and Lab Tour.
+     `car` holds .carousel-track (already filled with n .carousel-slide), .carousel-dots and [data-dir] arrows. */
+  function carousel(car, n, opts) {
+    opts = opts || {};
+    var track = car.querySelector(".carousel-track"), dots = car.querySelector(".carousel-dots");
+    if (!n) return;
+    dots.innerHTML = Array.apply(null, Array(n)).map(function (_, i) {
+      return '<button role="tab" aria-label="Slide ' + (i + 1) + '" data-i="' + i + '"></button>';
+    }).join("");
+    var idx = 0, timer, delay = opts.delay || 6000;
+    function go(i) {
+      idx = (i + n) % n;
+      track.style.transform = "translateX(" + -idx * 100 + "%)";
+      dots.querySelectorAll("button").forEach(function (b, j) {
+        b.classList.toggle("active", j === idx);
+        b.setAttribute("aria-selected", j === idx);
+      });
+      if (opts.onChange) opts.onChange(idx);
+    }
+    function auto() { clearInterval(timer); timer = setInterval(function () { go(idx + 1); }, delay); }
+    dots.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { go(+b.dataset.i); auto(); } });
+    car.querySelectorAll("[data-dir]").forEach(function (b) {
+      b.addEventListener("click", function () { go(idx + +b.dataset.dir); auto(); });
+    });
+    car.addEventListener("mouseenter", function () { clearInterval(timer); });
+    car.addEventListener("mouseleave", auto);
+    var sx = null;
+    car.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    car.addEventListener("touchend", function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) { go(idx + (dx < 0 ? 1 : -1)); auto(); }
+      sx = null;
+    });
+    go(0); auto();
+  }
+
   window.Site = {
     icons: ICONS, esc: esc, newsKind: newsKind, months: MONTHS,
-    initReveal: initReveal, openLightbox: openLightbox,
+    initReveal: initReveal, openLightbox: openLightbox, carousel: carousel,
     data: window.SITE_DATA || {}
   };
 
