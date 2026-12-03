@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", function () {
     return name.replace(/^(Prof\.|Dr\.|A\.P\.|Assoc\. Prof\.)\s*/i, "").split(/[\s-]+/).filter(Boolean).slice(0, 2)
       .map(function (s) { return s[0]; }).join("").toUpperCase();
   }
-  function card(m, compact) {
+  function card(m, compact, inlineMail) {
     var meta = [];
     if (m.group === "alumni") {
       var dy = [m.degree, m.year].filter(Boolean).join(", ");
@@ -59,7 +59,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (m.from) meta.push('<div class="person-meta"><b>B.S. from:</b> ' + esc(m.from) + "</div>");
     }
     var foot = [];
-    if (m.email) foot.push('<a class="mini-link" href="mailto:' + esc(m.email) + '" title="' + esc(m.email) + '">' + I.mail + "Email</a>");
+    if (m.email && !inlineMail) foot.push('<a class="mini-link" href="mailto:' + esc(m.email) + '" title="' + esc(m.email) + '">' + I.mail + "Email</a>");
     // Faculty profiles live on this site (faculty.html); others still link to their external pages.
     var slug = m.name.replace(/^(Assoc\. Prof\.|Prof\.|Dr\.)\s*/i, "").toLowerCase().replace(/\s+/g, "-");
     if (m.group === "faculty" && FACULTY[slug]) {
@@ -70,7 +70,9 @@ document.addEventListener("DOMContentLoaded", function () {
     return '<article class="person">' +
       '<div class="person-photo"><span class="initials">' + esc(initials(m.name)) + "</span>" +
       (m.photo ? '<img src="' + esc(m.photo) + '" alt="' + esc(m.name) + '" loading="lazy" onerror="this.remove()">' : "") +
-      '</div><div class="person-body"><div class="person-name">' + esc(m.name) + "</div>" + meta.join("") +
+      '</div><div class="person-body"><div class="person-head"><div class="person-name">' + esc(m.name) + "</div>" +
+      (inlineMail && m.email ? '<a class="icon-link" href="mailto:' + esc(m.email) + '" title="' + esc(m.email) + '" aria-label="Email ' + esc(m.name) + '">' + I.mail + "</a>" : "") +
+      "</div>" + meta.join("") +
       (foot.length && !compact ? '<div class="person-foot">' + foot.join("") + "</div>" : "") +
       "</div></article>";
   }
@@ -114,7 +116,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!list.length) return;
       html += '<section class="group-block"><div class="group-title"><h2>' + g.label + '</h2><span class="count">' + list.length +
         '</span></div><div class="people-grid' + (g.compact ? " compact" : "") + (g.wide ? " wide" : "") + (g.cls ? " " + g.cls : "") + '">' +
-        list.map(function (m) { return card(m, g.compact && g.key === "alumni"); }).join("") + "</div></section>";
+        list.map(function (m) { return card(m, g.compact && g.key === "alumni", g.cls === "rows"); }).join("") + "</div></section>";
     });
     groupsEl.innerHTML = html || '<p class="empty">No members match “' + esc(state.q) + "”.</p>";
   }

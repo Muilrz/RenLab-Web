@@ -351,7 +351,7 @@ window.SITE_DATA.members = [
   "group": "master",
   "photo": "assets/img/members/a98bafce41.jpg",
   "name": "Ming Liu",
-  "interests": "Instrumentation, Software",
+  "interests": "AI, Instrumentation, Software",
   "from": "Sichuan University",
   "email": "muil793608902@163.com"
  },

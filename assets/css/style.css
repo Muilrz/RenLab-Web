@@ -1680,3 +1680,24 @@ html.pt-arrive .reveal { transition: none !important; }
   .group-block .people-grid.rows { grid-template-columns: 1fr; gap: 12px; }
   .group-block .people-grid.rows .person-photo { width: 80px; }
 }
+
+/* Even card heights: every card in a group matches the tallest; text sits centred beside the photo.
+   Students carry their email as a small icon next to the name, so the photo sets the card height. */
+.person-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.person-head .person-name { min-width: 0; }
+.icon-link {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 999px; color: var(--primary);
+  background: rgba(0, 113, 227, .08);
+  transition: background .2s ease, transform .3s var(--ease-spring);
+}
+.icon-link svg { width: 15px; height: 15px; }
+.icon-link:hover { background: rgba(0, 113, 227, .16); color: var(--primary); }
+.icon-link:active { transform: scale(.9); }
+@media (prefers-color-scheme: dark) { .icon-link { background: rgba(76, 163, 255, .14); } }
+
+.group-block .people-grid.rows, .group-block .people-grid.faculty, .group-block .people-grid.wide { grid-auto-rows: 1fr; }
+.group-block .people-grid.rows .person-body { justify-content: center; }
+.group-block .people-grid.rows .person-photo { align-self: center; }
+.group-block .people-grid.wide .person-body { justify-content: center; }
+.group-block .people-grid.wide .person-foot { margin-top: 0; }

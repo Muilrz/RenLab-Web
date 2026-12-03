@@ -146,10 +146,18 @@ def write(name, key, value):
     )
 
 
+# Hand edits on top of the crawled member data (name -> fields to replace).
+MEMBER_OVERRIDES = {
+    "Ming Liu": {"interests": "AI, Instrumentation, Software"},
+}
+
+
 def main(src):
     d = json.loads(Path(src).read_text(encoding="utf-8"))
 
     members = [x for x in (parse_member(m) for m in d["members"]) if x]
+    for x in members:
+        x.update(MEMBER_OVERRIDES.get(x["name"], {}))
     write("members", "members", members)
 
     pubs = sorted((parse_pub(p) for p in d["pubs"]), key=lambda p: -p["n"])
