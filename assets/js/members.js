@@ -5,10 +5,10 @@ document.addEventListener("DOMContentLoaded", function () {
   var FACULTY = (window.SITE_DATA || {}).faculty || {};
 
   var GROUPS = [
-    { key: "faculty", label: "Faculty", wide: true },
+    { key: "faculty", label: "Faculty", wide: true, cls: "faculty" },
     { key: "postdoc", label: "Postdoctoral Researchers", wide: true },
-    { key: "phd", label: "Ph.D. Students" },
-    { key: "master", label: "Master Students" },
+    { key: "phd", label: "Ph.D. Students", cls: "rows" },
+    { key: "master", label: "Master Students", cls: "rows" },
     { key: "visiting", label: "Visiting Professors", wide: true },
     { key: "collaborator", label: "Collaborators", wide: true },
     { key: "alumni", label: "Alumni", compact: true }
@@ -113,7 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       if (!list.length) return;
       html += '<section class="group-block"><div class="group-title"><h2>' + g.label + '</h2><span class="count">' + list.length +
-        '</span></div><div class="people-grid' + (g.compact ? " compact" : "") + (g.wide ? " wide" : "") + '">' +
+        '</span></div><div class="people-grid' + (g.compact ? " compact" : "") + (g.wide ? " wide" : "") + (g.cls ? " " + g.cls : "") + '">' +
         list.map(function (m) { return card(m, g.compact && g.key === "alumni"); }).join("") + "</div></section>";
     });
     groupsEl.innerHTML = html || '<p class="empty">No members match “' + esc(state.q) + "”.</p>";

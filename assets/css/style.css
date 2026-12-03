@@ -1641,3 +1641,42 @@ html.pt-arrive .reveal { transition: none !important; }
   .theme-switching, .theme-switching * { transition: none !important; }
 }
 .theme-switching .theme-btn svg { transition: transform .5s var(--ease-spring), opacity .25s ease !important; }
+
+/* =========================================================
+   Members layout: faculty in two roomy columns; students as
+   photo-left / text-right rows with photos smaller than faculty.
+   Photo sizes: faculty 156px > postdocs/visitors 120px > students 92px.
+   ========================================================= */
+.group-block .people-grid.faculty { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.group-block .people-grid.faculty .person { align-items: stretch; }
+.group-block .people-grid.faculty .person-photo { width: 156px; margin: 10px 0 10px 10px; border-radius: 18px; }
+.group-block .people-grid.faculty .person-body { padding: 26px 28px 22px 26px; gap: 8px; justify-content: center; }
+.group-block .people-grid.faculty .person-name { font-size: 21px; font-weight: 650; letter-spacing: -0.02em; }
+.group-block .people-grid.faculty .person-title { font-size: 16px; line-height: 1.55; color: var(--ink-2); }
+.group-block .people-grid.faculty .person-meta { font-size: 15px; line-height: 1.6; }
+.group-block .people-grid.faculty .person-foot { padding-top: 14px; margin-top: 6px; }
+
+.group-block .people-grid.rows { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+.group-block .people-grid.rows .person { flex-direction: row; align-items: stretch; }
+.group-block .people-grid.rows .person-photo {
+  flex: none; align-self: flex-start; width: 92px; height: auto; min-height: 0; aspect-ratio: 3 / 4;
+  margin: 10px 0 10px 10px; border-radius: 14px;
+}
+.group-block .people-grid.rows .person-photo .initials { font-size: 22px; }
+.group-block .people-grid.rows .person-body { padding: 14px 18px 14px 16px; gap: 5px; }
+.group-block .people-grid.rows .person-name { font-size: 16.5px; font-weight: 650; letter-spacing: -0.015em; }
+.group-block .people-grid.rows .person-meta { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.group-block .people-grid.rows .person-meta b { color: var(--muted); font-weight: 500; }
+.group-block .people-grid.rows .person-foot { padding-top: 8px; }
+
+@media (max-width: 900px) {
+  .group-block .people-grid.faculty { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 600px) {
+  .group-block .people-grid.faculty .person-photo { width: 116px; }
+  .group-block .people-grid.faculty .person-body { padding: 18px 18px 16px 16px; }
+  .group-block .people-grid.faculty .person-name { font-size: 19px; }
+  .group-block .people-grid.faculty .person-title { font-size: 15px; }
+  .group-block .people-grid.rows { grid-template-columns: 1fr; gap: 12px; }
+  .group-block .people-grid.rows .person-photo { width: 80px; }
+}
