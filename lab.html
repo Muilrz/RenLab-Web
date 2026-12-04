@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lab Tour · Ren Research Group</title>
   <meta name="description" content="Laboratory facilities and instruments of the Ren Research Group, Xiamen University.">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261205">
-  <script src="assets/js/theme.js?v=20261205"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206">
+  <script src="assets/js/theme.js?v=20261206"></script>
 </head>
 <body data-page="lab">
   <header id="site-header" class="site-header is-transparent"></header>
 
   <main>
-    <section class="page-hero">
+    <section class="page-hero page-hero-sm">
       <div class="hero-grid"></div>
       <div class="page-hero-spec"></div>
       <div class="container">
@@ -25,17 +25,21 @@
 
     <section class="section">
       <div class="container">
-        <div class="section-head lab-head reveal"><div><div class="eyebrow">Lab tour</div><h2>Our laboratory</h2></div></div>
-        <div class="carousel lab-carousel reveal" id="lab-photos">
-          <div class="carousel-viewport"><div class="carousel-track"></div></div>
-          <div class="carousel-controls">
-            <div class="carousel-dots" role="tablist" aria-label="Laboratory photos"></div>
-            <div class="carousel-arrows">
-              <span class="carousel-count" aria-live="polite"></span>
-              <button class="icon-btn" data-dir="-1" aria-label="Previous photo"><span data-icon="left"></span></button>
-              <button class="icon-btn" data-dir="1" aria-label="Next photo"><span data-icon="right"></span></button>
+        <div class="carousel lab-intro" id="lab-photos">
+          <div class="lab-intro-text reveal">
+            <div class="eyebrow">Lab tour</div>
+            <h2>Our laboratory</h2>
+            <p>A look inside the labs where we build, tune and use our Raman, TERS and electrochemical setups.</p>
+            <div class="carousel-controls">
+              <div class="carousel-dots" role="tablist" aria-label="Laboratory photos"></div>
+              <div class="carousel-arrows">
+                <span class="carousel-count" aria-live="polite"></span>
+                <button class="icon-btn" data-dir="-1" aria-label="Previous photo"><span data-icon="left"></span></button>
+                <button class="icon-btn" data-dir="1" aria-label="Next photo"><span data-icon="right"></span></button>
+              </div>
             </div>
           </div>
+          <div class="lab-carousel reveal"><div class="carousel-viewport"><div class="carousel-track"></div></div></div>
         </div>
       </div>
     </section>
@@ -49,8 +53,8 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="assets/data/lab.js?v=20261205"></script>
-  <script src="assets/js/layout.js?v=20261205"></script>
+  <script src="assets/data/lab.js?v=20261206"></script>
+  <script src="assets/js/layout.js?v=20261206"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       var S = window.Site, esc = S.esc, D = window.SITE_DATA || {};

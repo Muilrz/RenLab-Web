@@ -1714,19 +1714,44 @@ html.pt-arrive .reveal { transition: none !important; }
 .lab-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
 .lab-cover:hover img { transform: scale(1.02); }
 
-.lab-carousel { max-width: 760px; margin: 0 auto; }
 .lab-carousel .carousel-slide { aspect-ratio: 3 / 2; cursor: zoom-in; }
 .lab-carousel .carousel-slide img { object-fit: cover; }
-.lab-carousel .carousel-arrows { align-items: center; }
+.lab-intro .carousel-arrows { align-items: center; }
 .carousel-count {
   min-width: 52px; margin-right: 4px; text-align: right;
   font-size: 14px; font-variant-numeric: tabular-nums; color: var(--muted); letter-spacing: .02em;
 }
 @media (max-width: 600px) {
   .lab-cover { margin-top: 24px; border-radius: 22px; aspect-ratio: 3 / 2; }
-  .lab-carousel .carousel-dots button { width: 10px; }
-  .lab-carousel .carousel-dots button.active { width: 22px; }
+  .lab-intro .carousel-dots { gap: 5px; flex-wrap: nowrap; }
+  .lab-intro .carousel-dots button { width: 10px; }
+  .lab-intro .carousel-dots button.active { width: 22px; }
+  .lab-intro .carousel-controls { flex-wrap: nowrap; gap: 12px; }
   .carousel-count { min-width: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .lab-cover img { transition: none; } .lab-cover:hover img { transform: none; } }
-.section-head.lab-head { justify-content: center; text-align: center; }
+
+/* Lab Tour, round 2: smaller page title; slideshow sits beside its text at close to the photos'
+   own 500px width so it stays sharp. */
+.page-hero.page-hero-sm { padding: calc(var(--header-h) + 44px) 0 32px; }
+.page-hero.page-hero-sm h1 { font-size: clamp(34px, 3.6vw, 46px); line-height: 1.08; letter-spacing: -0.035em; margin-bottom: 10px; }
+.page-hero.page-hero-sm p { font-size: 17px; line-height: 1.5; max-width: 640px; }
+.page-hero-sm .lab-cover { margin-top: 28px; max-height: 460px; }
+
+.lab-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 56px; align-items: center; }
+.lab-intro-text h2 { margin: 6px 0 12px; }
+.lab-intro-text p { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 440px; margin: 0; }
+.lab-intro .carousel-controls { margin-top: 28px; justify-content: flex-start; gap: 20px; flex-wrap: wrap; }
+.lab-intro .carousel-viewport { border-radius: 24px; }
+@media (max-width: 900px) {
+  /* Phone/tablet: heading and text, then the photo, then its controls */
+  .lab-intro { grid-template-columns: 1fr; gap: 0; }
+  .lab-intro .lab-intro-text { display: contents; }
+  .lab-intro .lab-carousel { order: 1; margin-top: 22px; }
+  .lab-intro .carousel-controls { order: 2; margin-top: 18px; justify-content: space-between; }
+}
+@media (max-width: 600px) {
+  .page-hero.page-hero-sm { padding: calc(var(--header-h) + 32px) 0 20px; }
+  .page-hero.page-hero-sm p { font-size: 16px; }
+  .page-hero-sm .lab-cover { margin-top: 20px; }
+}
