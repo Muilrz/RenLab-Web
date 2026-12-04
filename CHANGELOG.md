@@ -1,5 +1,13 @@
 # 版本记录
 
+## V3.7 页脚单位 Logo — `footer-logos`（2026-12-04）
+
+> 状态：已合并到 `main` 并上线。
+
+- 页脚新增一行单位 Logo：厦门大学、化学化工学院、表界面化学全国重点实验室（PCOSS）、嘉庚创新实验室，统一为白色版，点击打开对应官网。
+- 电脑上 4 个 Logo 排成一行，手机上上下排列。
+- 页脚 Affiliations 栏新增 "Tan Kah Kee Innovation Laboratory" 链接。
+
 ## V3.6 课题组 Logo — `logo`（2026-12-04）
 
 > 状态：已合并到 `main` 并上线。
