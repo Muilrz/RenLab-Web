@@ -1757,3 +1757,9 @@ html.pt-arrive .reveal { transition: none !important; }
 }
 /* Publications: the earliest bucket shows its real span ("1992–2003"), so give it two cells */
 .year-nav-list button.span-2 { grid-column: span 2; }
+
+/* Group logo: round badge in header and footer */
+.brand-mark { width: 40px; height: 40px; border-radius: 50%; object-fit: contain; }
+.site-header .brand-mark { width: 40px; height: 40px; }
+.site-footer .brand-mark { width: 48px; height: 48px; }
+@media (max-width: 600px) { .site-header .brand-mark { width: 36px; height: 36px; } }

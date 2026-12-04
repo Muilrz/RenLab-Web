@@ -29,12 +29,8 @@
     ["gallery", "gallery.html", "Gallery"]
   ];
 
-  var BRAND_SVG =
-    '<svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">' +
-    '<defs><linearGradient id="bm" x1="0" x2="1"><stop offset="0" stop-color="#4ca3ff"/><stop offset="1" stop-color="#1a6cb3"/></linearGradient></defs>' +
-    '<rect width="40" height="40" rx="11" fill="#eef6ff" stroke="#d6e8fb"/>' +
-    '<path d="M5 29 L11 28.5 L13 22 L15 28 L18 27.5 L20.5 9 L23 27 L26 26.5 L28 18 L30 26.5 L35 27" fill="none" stroke="url(#bm)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-    "</svg>";
+  // Group logo (round badge); 96px source shown at ~40px so it stays sharp on high-DPI screens.
+  var BRAND_SVG = '<img class="brand-mark" src="assets/img/brand/logo-96.png" width="40" height="40" alt="" aria-hidden="true">';
 
   function brand() {
     return (
