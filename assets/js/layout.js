@@ -99,6 +99,11 @@
       '<li><a href="mailto:bren@xmu.edu.cn">bren@xmu.edu.cn</a> · 0592-2186532</li>' +
       "</ul></div>" +
       "</div>" +
+      '<div class="footer-logos">' +
+      '<a class="footer-logo xmu" href="https://www.xmu.edu.cn/" target="_blank" rel="noopener"><img src="assets/img/brand/xmu-logo.png" width="286" height="81" alt="Xiamen University" loading="lazy"></a>' +
+      '<span class="footer-logo-sep" aria-hidden="true"></span>' +
+      '<a class="footer-logo chem" href="https://chem.xmu.edu.cn/" target="_blank" rel="noopener"><img src="assets/img/brand/xmu-chem-logo.png" width="462" height="70" alt="College of Chemistry and Chemical Engineering, Xiamen University" loading="lazy"></a>' +
+      "</div>" +
       '<div class="footer-bottom"><span>© ' + year + " Ren Research Group, Xiamen University. All rights reserved.</span>" +
       "<span>厦门大学 化学化工学院 · 任斌课题组</span></div></div>";
   }

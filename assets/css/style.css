@@ -1763,3 +1763,23 @@ html.pt-arrive .reveal { transition: none !important; }
 .site-header .brand-mark { width: 40px; height: 40px; }
 .site-footer .brand-mark { width: 48px; height: 48px; }
 @media (max-width: 600px) { .site-header .brand-mark { width: 36px; height: 36px; } }
+
+/* Footer: Xiamen University and College logos (white artwork on the dark footer) */
+.footer-logos {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 20px 28px;
+  margin-top: 48px; padding-top: 28px; border-top: 1px solid rgba(255, 255, 255, .1);
+}
+.footer-logos + .footer-bottom { margin-top: 28px; }
+.footer-logo { display: inline-flex; opacity: .78; transition: opacity .25s ease; }
+.footer-logo:hover, .footer-logo:focus-visible { opacity: 1; }
+.site-footer a.footer-logo:hover { text-decoration: none; }
+.footer-logo img { display: block; width: auto; }
+.footer-logo.xmu img { height: 40px; }
+.footer-logo.chem img { height: 34px; }
+.footer-logo-sep { width: 1px; height: 32px; background: rgba(255, 255, 255, .18); }
+@media (max-width: 600px) {
+  .footer-logos { gap: 16px; margin-top: 36px; padding-top: 24px; }
+  .footer-logo-sep { display: none; }
+  .footer-logo.xmu img { height: 34px; }
+  .footer-logo.chem img { height: auto; max-width: 100%; width: 260px; }
+}
