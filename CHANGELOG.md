@@ -1,5 +1,12 @@
 # 版本记录
 
+## V3.6 课题组 Logo — `logo`（2026-12-04）
+
+> 状态：已合并到 `main` 并上线。
+
+- 使用课题组圆形 Logo（NANO SPECTRO-ELECTRO-CHEMISTRY · Ren Lab @ Xiamen University）：页眉、页脚的标志换成该 Logo。
+- 新增浏览器标签页图标（favicon.ico、32px PNG）和 iPhone/iPad 主屏幕图标。
+
 ## V3.5 内容修正 — `content-fixes`（2026-12-04）
 
 > 状态：已合并到 `main` 并上线。
