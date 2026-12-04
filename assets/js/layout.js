@@ -91,6 +91,7 @@
       '<li><a href="https://chem.xmu.edu.cn/en/" target="_blank" rel="noopener">College of Chemistry &amp; Chemical Engineering</a></li>' +
       '<li><a href="https://pcoss.xmu.edu.cn/" target="_blank" rel="noopener">State Key Lab of PCOSS</a></li>' +
       '<li><a href="https://2011-ichem.xmu.edu.cn/en/" target="_blank" rel="noopener">iChEM Center</a></li>' +
+      '<li><a href="https://www.ikkem.com/" target="_blank" rel="noopener">Tan Kah Kee Innovation Laboratory</a></li>' +
       '<li><a href="https://ramancloud.xmu.edu.cn/" target="_blank" rel="noopener">Raman Cloud</a></li>' +
       "</ul></div>" +
       "<div><h4>Contact</h4><ul>" +
@@ -101,8 +102,9 @@
       "</div>" +
       '<div class="footer-logos">' +
       '<a class="footer-logo xmu" href="https://www.xmu.edu.cn/" target="_blank" rel="noopener"><img src="assets/img/brand/xmu-logo.png" width="286" height="81" alt="Xiamen University" loading="lazy"></a>' +
-      '<span class="footer-logo-sep" aria-hidden="true"></span>' +
       '<a class="footer-logo chem" href="https://chem.xmu.edu.cn/" target="_blank" rel="noopener"><img src="assets/img/brand/xmu-chem-logo.png" width="462" height="70" alt="College of Chemistry and Chemical Engineering, Xiamen University" loading="lazy"></a>' +
+      '<a class="footer-logo pcoss" href="https://pcoss.xmu.edu.cn/" target="_blank" rel="noopener"><img src="assets/img/brand/pcoss-logo.png" width="668" height="73" alt="State Key Laboratory of Physical Chemistry of Solid Surfaces, Xiamen University" loading="lazy"></a>' +
+      '<a class="footer-logo ikkem" href="https://www.ikkem.com/" target="_blank" rel="noopener"><img src="assets/img/brand/ikkem-logo.png" width="786" height="211" alt="Tan Kah Kee Innovation Laboratory" loading="lazy"></a>' +
       "</div>" +
       '<div class="footer-bottom"><span>© ' + year + " Ren Research Group, Xiamen University. All rights reserved.</span>" +
       "<span>厦门大学 化学化工学院 · 任斌课题组</span></div></div>";
