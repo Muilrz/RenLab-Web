@@ -1755,3 +1755,5 @@ html.pt-arrive .reveal { transition: none !important; }
   .page-hero.page-hero-sm p { font-size: 16px; }
   .page-hero-sm .lab-cover { margin-top: 20px; }
 }
+/* Publications: the earliest bucket shows its real span ("1992–2003"), so give it two cells */
+.year-nav-list button.span-2 { grid-column: span 2; }

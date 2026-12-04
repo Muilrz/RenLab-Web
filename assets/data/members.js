@@ -4,7 +4,7 @@ window.SITE_DATA.members = [
   "group": "leader",
   "photo": "assets/img/members/5295c0d909.jpg",
   "name": "Prof. Bin Ren",
-  "title": "Professor, Xiamen Univ. (2004 – ) · Changjiang Scholar Professor (2016 –) · AvH Fellow, Fritz-Haber Institute, Germany (2002-2003，2004) · Visiting Scholar, CASI, City College of New York, USA (1997-1998) · Ph.D., Xiamen Univ. (1998) · B.Sc., Xiamen Univ. (1992).",
+  "title": "Professor, Xiamen Univ. (2004 – ) · Changjiang Scholar Professor (2016 –) · AvH Fellow, Fritz-Haber Institute, Germany (2002-2003, 2004) · Visiting Scholar, CASI, City College of New York, USA (1997-1998) · Ph.D., Xiamen Univ. (1998) · B.Sc., Xiamen Univ. (1992).",
   "more": "https://bren.xmu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbtreeid=1008&wbnewsid=1015"
  },
  {
@@ -27,7 +27,7 @@ window.SITE_DATA.members = [
   "group": "faculty",
   "photo": "assets/img/members/cc37695566.png",
   "name": "Dr. Chuan Liu",
-  "title": "Seinor Engineer, Xiamen University (2013-)",
+  "title": "Senior Engineer, Xiamen University (2013-)",
   "email": "cliu@xmu.edu.cn",
   "more": "https://bren.xmu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbtreeid=1076&wbnewsid=1235"
  },
@@ -43,7 +43,7 @@ window.SITE_DATA.members = [
   "group": "faculty",
   "photo": "assets/img/members/31c5093691.jpg",
   "name": "Assoc. Prof. Hao Ma",
-  "title": "Associate professor, Xiamen University (2025-)",
+  "title": "Associate Professor, Xiamen University (2025-)",
   "email": "oaham@xmu.edu.cn",
   "more": "https://bren.xmu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbtreeid=1076&wbnewsid=1557"
  },
@@ -51,7 +51,7 @@ window.SITE_DATA.members = [
   "group": "faculty",
   "photo": "assets/img/members/f2aa776947.jpg",
   "name": "Dr. Hai-Sheng Su",
-  "title": "Associate researcher, IKKEM (2023-)",
+  "title": "Associate Researcher, IKKEM (2023-)",
   "email": "hssu@xmu.edu.cn",
   "more": "https://bren.xmu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbtreeid=1076&wbnewsid=1817"
  },
@@ -295,7 +295,7 @@ window.SITE_DATA.members = [
   "group": "phd",
   "photo": "assets/img/members/9ab29c4214.jpg",
   "name": "Zheng-Yan Pan",
-  "interests": "Automous Lab, SERS, Intelligence Algorithm",
+  "interests": "Autonomous Lab, SERS, Intelligence Algorithm",
   "from": "Xiamen University",
   "email": "1247207046@qq.com"
  },
@@ -512,7 +512,7 @@ window.SITE_DATA.members = [
   "photo": "assets/img/members/ccdb96d4e1.jpg",
   "name": "Yi-Xin Hang",
   "interests": "TERS",
-  "from": "Zhejiang Univerity of Technology",
+  "from": "Zhejiang University of Technology",
   "email": "2496008025@qq.com"
  },
  {
@@ -679,7 +679,7 @@ window.SITE_DATA.members = [
  {
   "group": "collaborator",
   "photo": "assets/img/members/28a7b92724.jpg",
-  "name": "A.P.Ping-Ping Fang",
+  "name": "Assoc. Prof. Ping-Ping Fang",
   "interests": "Electrochemistry",
   "title": "Associate Professor, SUN YAT-SEN Univ. (2013-)",
   "email": "ppfang@xmu.edu.cn",
@@ -688,7 +688,7 @@ window.SITE_DATA.members = [
  {
   "group": "collaborator",
   "photo": "assets/img/members/28890afe01.jpg",
-  "name": "A.P. Xian-Guang Fan",
+  "name": "Assoc. Prof. Xian-Guang Fan",
   "interests": "Electronic engineering and information technology",
   "title": "Associate Professor, Xiamen Univ. (2013-)",
   "email": "fanxg@xmu.edu.cn",
@@ -733,7 +733,7 @@ window.SITE_DATA.members = [
  {
   "group": "collaborator",
   "photo": "assets/img/members/d39ea83c81.jpg",
-  "name": "A.P. Xin Wang",
+  "name": "Assoc. Prof. Xin Wang",
   "interests": "Multifunctional sensors",
   "title": "Associate Professor, Xiamen Univ. (2012-)",
   "email": "xinwang@xmu.edu.cn",
@@ -743,7 +743,7 @@ window.SITE_DATA.members = [
   "group": "collaborator",
   "photo": "assets/img/members/37a03847e7.jpg",
   "name": "Prof. Xiao-Mei Yan",
-  "interests": "High-sensitivity flow cytometer，Functional nanoparticles synthetic",
+  "interests": "High-sensitivity flow cytometer, Functional nanoparticles synthetic",
   "title": "Professor, Xiamen Univ. (2005-)",
   "email": "xmyan@xmu.edu.cn",
   "more": "http://jdx.xmu.edu.cn/t_intro.asp?id=164"
@@ -760,9 +760,9 @@ window.SITE_DATA.members = [
  {
   "group": "collaborator",
   "photo": "assets/img/members/8813eb36ae.jpg",
-  "name": "A.P.Guo-Kun Liu",
+  "name": "Assoc. Prof. Guo-Kun Liu",
   "interests": "Optical Exploring in Ocean",
-  "title": "Associate Professor,Xiamen Univ. (2015-)",
+  "title": "Associate Professor, Xiamen Univ. (2015-)",
   "email": "Guokun%20Liu@xmu.edu.cn",
   "more": "http://cee.xmu.edu.cn/ContentShow.aspx?Id=T4"
  },
@@ -780,7 +780,7 @@ window.SITE_DATA.members = [
   "photo": "assets/img/members/3d257513bf.jpg",
   "name": "Prof. Zhi-Jun Zhang",
   "interests": "Nanomedicine",
-  "title": "Professor, SINANO(2007-)",
+  "title": "Professor, SINANO (2007-)",
   "email": "zjzhang2007@sinano.ac.cn",
   "more": "http://nanosafety.sinano.ac.cn/research.htm"
  },
@@ -1094,7 +1094,7 @@ window.SITE_DATA.members = [
   "photo": "assets/img/members/f70915a038.jpg",
   "name": "Dan-Ya Lv",
   "interests": "Bio-SERS",
-  "title": "Currrent position: GBA branch of Aerospace Information Research Institute"
+  "position": "GBA branch of Aerospace Information Research Institute"
  },
  {
   "group": "alumni",
@@ -1118,8 +1118,8 @@ window.SITE_DATA.members = [
   "degree": "Ph.D",
   "year": "2021",
   "name": "Kang Yang",
-  "title": "Currrent position: Yangtze University‌",
-  "more": "https://faculty.yangtzeu.edu.cn/yangkang/zh_CN/index.htm"
+  "more": "https://faculty.yangtzeu.edu.cn/yangkang/zh_CN/index.htm",
+  "position": "Yangtze University"
  },
  {
   "group": "alumni",
@@ -1185,7 +1185,7 @@ window.SITE_DATA.members = [
   "degree": "Ph.D",
   "year": "2020",
   "name": "Xu Yao",
-  "interests": "Highly orderd plasmonic materials",
+  "interests": "Highly ordered plasmonic materials",
   "position": "Fujian Medical University"
  },
  {
@@ -1226,7 +1226,7 @@ window.SITE_DATA.members = [
   "degree": "Post doc",
   "year": "2019",
   "name": "Cheng Zong",
-  "title": "Current research: SERS, Cell imaging, Dynamic detection of living cell"
+  "interests": "SERS, Cell imaging, Dynamic detection of living cell"
  },
  {
   "group": "alumni",
@@ -1243,8 +1243,8 @@ window.SITE_DATA.members = [
   "year": "2019",
   "name": "Shu Hu",
   "interests": "Dark field spectroscopy, single nanoparticle electrochemistry",
-  "title": "Currrent position: Professor in Xiamen University.",
-  "more": "https://cpst.xmu.edu.cn/info/2042/23430.htm"
+  "more": "https://cpst.xmu.edu.cn/info/2042/23430.htm",
+  "position": "Professor in Xiamen University."
  },
  {
   "group": "alumni",
@@ -1277,8 +1277,7 @@ window.SITE_DATA.members = [
   "degree": "Undergrad",
   "year": "2019",
   "name": "Lin-He Liu",
-  "interests": "",
-  "title": "Nanoparticles Bio-SERS"
+  "interests": "Nanoparticles Bio-SERS"
  },
  {
   "group": "alumni",
@@ -1286,8 +1285,7 @@ window.SITE_DATA.members = [
   "degree": "Undergrad",
   "year": "2019",
   "name": "Chao-Ran Huang",
-  "interests": "",
-  "title": "TERS"
+  "interests": "TERS"
  },
  {
   "group": "alumni",
@@ -1295,8 +1293,7 @@ window.SITE_DATA.members = [
   "degree": "Undergrad",
   "year": "2019",
   "name": "Ding-Jin Liu",
-  "interests": "",
-  "title": "Nanoparticles, Bio-SERS"
+  "interests": "Nanoparticles, Bio-SERS"
  },
  {
   "group": "alumni",
@@ -1305,8 +1302,8 @@ window.SITE_DATA.members = [
   "year": "2017",
   "name": "Teng-Xiang Huang",
   "interests": "TERS, AFM",
-  "title": "Currrent position: Associate professor in Xiamen University.",
-  "more": "https://chem.xmu.edu.cn/info/1258/14304.htm"
+  "more": "https://chem.xmu.edu.cn/info/1258/14304.htm",
+  "position": "Associate Professor in Xiamen University."
  },
  {
   "group": "alumni",
@@ -1314,8 +1311,8 @@ window.SITE_DATA.members = [
   "degree": "Ph.D",
   "year": "2018",
   "name": "Kai-Qiang Lin",
-  "title": "Currrent position: Professor in Xiamen University.",
-  "more": "https://lkqlab.xmu.edu.cn/en/index.html"
+  "more": "https://lkqlab.xmu.edu.cn/en/index.html",
+  "position": "Professor in Xiamen University."
  },
  {
   "group": "alumni",
@@ -1338,14 +1335,16 @@ window.SITE_DATA.members = [
   "photo": "assets/img/members/22ae31580b.jpg",
   "degree": "Undergrad",
   "name": "Yao-Xuan Chen",
-  "title": "Graduate student in Institute of Chemistry Chinese Academy of Sciences"
+  "position": "Graduate student in Institute of Chemistry Chinese Academy of Sciences"
  },
  {
   "group": "alumni",
   "photo": "assets/img/members/336d6d4223.jpg",
-  "name": "Bo-Wen Liu（Ph.D, 2015; Post doc, 2017)",
+  "name": "Bo-Wen Liu",
   "position": "Professor in Lanzhou University.",
-  "more": "https://chem.lzu.edu.cn/index.php?c=index&a=show&catid=15&id=843#"
+  "more": "https://chem.lzu.edu.cn/index.php?c=index&a=show&catid=15&id=843#",
+  "degree": "Ph.D, 2015; Postdoc",
+  "year": "2017"
  },
  {
   "group": "alumni",
@@ -1353,7 +1352,7 @@ window.SITE_DATA.members = [
   "degree": "Ph.D",
   "year": "2016",
   "name": "Jin-Hui Zhong",
-  "position": "Associate professor in Southern University of Science and Technology.",
+  "position": "Associate Professor in Southern University of Science and Technology.",
   "more": "https://www.ultrafast-zhonglab.com/pi"
  },
  {
@@ -1404,8 +1403,8 @@ window.SITE_DATA.members = [
   "year": "2010",
   "name": "Zheng Liu",
   "position": "Professor in Wuhan University.",
-  "title": "Research intetests：TERS",
-  "more": "https://www.liulabwhu.org/"
+  "more": "https://www.liulabwhu.org/",
+  "interests": "TERS"
  },
  {
   "group": "alumni",
@@ -1429,14 +1428,15 @@ window.SITE_DATA.members = [
   "photo": "assets/img/members/950ef83224.jpg",
   "degree": "Ph.D",
   "name": "Xiao-Cong Wang",
-  "title": "Current research: Photocatalysis of TiO2 · Tianjin University of Science and Technology"
+  "interests": "Photocatalysis of TiO2",
+  "position": "Tianjin University of Science and Technology"
  },
  {
   "group": "alumni",
   "photo": "assets/img/members/179b9b09a2.jpg",
   "degree": "Ph.D",
   "name": "Xiao-Bin Lian",
-  "title": "Current Research: Electrochemisty calculation, electrochemical device designing."
+  "interests": "Electrochemistry calculation, electrochemical device designing."
  },
  {
   "group": "alumni",
@@ -1474,7 +1474,7 @@ window.SITE_DATA.members = [
   "photo": "assets/img/members/d2b92029e0.jpg",
   "degree": "Undergrad",
   "name": "Xiao-Kun Zhang",
-  "title": "zxkgrace@gmail · Graduate student in Emory University in US."
+  "position": "Graduate student in Emory University in US."
  },
  {
   "group": "alumni",
@@ -1488,8 +1488,7 @@ window.SITE_DATA.members = [
   "photo": "assets/img/members/77c7d5510e.jpg",
   "degree": "Undergrad",
   "name": "Wei Li",
-  "interests": "",
-  "title": "Holographic Lithograph,Plasmonic structures, Biosensor"
+  "interests": "Holographic Lithography, Plasmonic structures, Biosensor"
  },
  {
   "group": "alumni",

@@ -146,6 +146,68 @@ def write(name, key, value):
     )
 
 
+# ---- Fixes for typos and loose formatting in the old site's member text ----
+TEXT_FIXES = [
+    (r"\bSeinor\b", "Senior"),
+    (r"\bAssociate professor\b", "Associate Professor"),
+    (r"\bAssociate researcher\b", "Associate Researcher"),
+    (r"\bHolographic Lithograph\b", "Holographic Lithography"),
+    (r"\bAutomous\b", "Autonomous"),
+    (r"\bUniverity\b", "University"),
+    (r"\borderd\b", "ordered"),
+    (r"\bElectrochemisty\b", "Electrochemistry"),
+    (r"\u200c", ""),
+    (r"\s*，\s*", ", "),
+    (r",(?=\S)", ", "),
+    (r"(?<=[A-Za-z])\((?=\d)", " ("),
+]
+
+
+def tidy_member(x):
+    """Normalise one parsed member (idempotent)."""
+    for k in [k for k, v in x.items() if v == "" and k != "name"]:
+        x.pop(k)
+    for k, v in list(x.items()):
+        if isinstance(v, str) and k not in ("photo", "more", "email"):
+            for pat, rep in TEXT_FIXES:
+                v = re.sub(pat, rep, v)
+            x[k] = v.strip()
+    # "A.P." prefix -> "Assoc. Prof.", as used for faculty
+    x["name"] = re.sub(r"^A\.P\.\s*", "Assoc. Prof. ", x["name"])
+    # Alumni name carrying its degree in full-width brackets, e.g. "Bo-Wen Liu（Ph.D, 2015; Post doc, 2017)"
+    mm = re.match(r"^(.*?)\s*[（(]\s*Ph\.D,\s*(\d{4});\s*Post ?doc,\s*(\d{4})\s*[)）]$", x["name"])
+    if mm:
+        x["name"], x["degree"], x["year"] = mm.group(1), "Ph.D, " + mm.group(2) + "; Postdoc", mm.group(3)
+    # Lines the parser could not place because of typos on the old site
+    t = x.get("title", "")
+    if x.get("group") == "alumni" and t:
+        parts = [p.strip() for p in t.split(" · ") if p.strip()]
+        keep = []
+        for p in parts:
+            m1 = re.match(r"^Cur+ent position\s*[:：]\s*(.*)$", p, re.I)
+            m2 = re.match(r"^Research int\w*ests?\s*[:：]\s*(.*)$", p, re.I)
+            m3 = re.match(r"^Current research\s*[:：]\s*(.*)$", p, re.I)
+            if m1:
+                x.setdefault("position", m1.group(1).strip())
+            elif m2 or m3:
+                x.setdefault("interests", (m2 or m3).group(1).strip())
+            elif re.match(r"^\S+@\S+$", p):
+                pass  # incomplete personal mailbox; alumni mail is not shown
+            elif not x.get("position") and re.search(r"(University|Institute|student|Professor|Engineer)", p):
+                x["position"] = p
+            elif not x.get("interests"):
+                x["interests"] = p
+            else:
+                keep.append(p)
+        if keep:
+            x["title"] = " · ".join(keep)
+        else:
+            x.pop("title", None)
+    if x.get("interests") == "":
+        x.pop("interests")
+    return x
+
+
 # Hand edits on top of the crawled member data (name -> fields to replace).
 MEMBER_OVERRIDES = {
     "Ming Liu": {"interests": "AI, Instrumentation, Software"},
@@ -157,6 +219,7 @@ def main(src):
 
     members = [x for x in (parse_member(m) for m in d["members"]) if x]
     for x in members:
+        tidy_member(x)
         x.update(MEMBER_OVERRIDES.get(x["name"], {}))
     write("members", "members", members)
 

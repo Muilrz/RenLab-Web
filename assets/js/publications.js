@@ -2,7 +2,14 @@ document.addEventListener("DOMContentLoaded", function () {
   "use strict";
   var S = window.Site, esc = S.esc, I = S.icons;
   var pubs = (window.SITE_DATA || {}).publications || [];
-  var EARLY = 2003; // the old site groups everything up to 2003 together
+  var EARLY = 2003; // the old site files everything up to 2003 under "2003"
+  // Label that bucket with the years it really spans, read from the citations (e.g. "1992–2003").
+  var earlyFrom = EARLY;
+  pubs.forEach(function (p) {
+    if (p.year !== EARLY) return;
+    (p.source.match(/\b(19[5-9]\d|200[0-3])\b/g) || []).forEach(function (y) { if (+y < earlyFrom) earlyFrom = +y; });
+  });
+  var EARLY_LABEL = earlyFrom < EARLY ? earlyFrom + "–" + EARLY : String(EARLY);
 
   var years = [];
   pubs.forEach(function (p) { if (years.indexOf(p.year) < 0) years.push(p.year); });
@@ -14,7 +21,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
   var yearList = document.getElementById("year-list");
   yearList.innerHTML = '<button class="all" data-y="all">All years</button>' + years.map(function (y) {
-    return '<button data-y="' + y + '">' + (y === EARLY ? "≤" + y : y) + "</button>";
+    return y === EARLY
+      ? '<button class="span-2" data-y="' + y + '">' + EARLY_LABEL + "</button>"
+      : '<button data-y="' + y + '">' + y + "</button>";
   }).join("");
   yearList.addEventListener("click", function (e) {
     var b = e.target.closest("button");
@@ -72,7 +81,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (p.year !== cur) {
         cur = p.year;
         var n = list.filter(function (x) { return x.year === cur; }).length;
-        html += '<h2 class="pub-year-head">' + (cur === EARLY ? "2003 &amp; earlier" : cur) + "<small>" + n + (n > 1 ? " papers" : " paper") + "</small></h2>";
+        html += '<h2 class="pub-year-head">' + (cur === EARLY ? EARLY_LABEL : cur) + "<small>" + n + (n > 1 ? " papers" : " paper") + "</small></h2>";
       }
       html += item(p, state.q);
     });
