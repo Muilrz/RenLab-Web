@@ -1,5 +1,14 @@
 # 版本记录
 
+## V3.5 内容修正 — `content-fixes`（2026-12-04）
+
+> 状态：已合并到 `main` 并上线。
+
+- 修正成员信息里的拼写错误（Seinor、Currrent、intetests、Automous、Univerity、orderd、Electrochemisty、Lithograph），职称统一首字母大写，合作者头衔统一为 "Assoc. Prof."。
+- 修复：原官网把 "Current position" 拼错，导致部分校友的去向和研究方向在新网站上没有显示，现已恢复。
+- Publications 最早一组的年份标签由 "≤2003" 改为实际范围 "1992–2003"。
+- 原官网问题记录按组里的确认更新，见 `原官网问题记录.md`。
+
 ## V3.4 Lab Tour 排版调整 — `lab-tour-2`（2026-12-04）
 
 > 状态：已合并到 `main` 并上线。
