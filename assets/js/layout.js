@@ -216,53 +216,6 @@
     window.addEventListener("scroll", function () { b.classList.toggle("show", window.scrollY > 900); }, { passive: true });
   }
 
-  /* ---- Background light: a few large, very blurred patches flowing slowly (bottom band + two near the top) ---- */
-  function backgroundFx() {
-    if (document.querySelector(".bg-fx")) return;
-    // [left %, anchored edge, offset %, width vw, colour (0 light blue, 1 sky cyan, 2 pale teal-green), drift vw, rise px, duration s]
-    var patches = [
-      [8, "bottom", -11, 42, 0, 14, 40, 58],
-      [34, "bottom", -16, 36, 1, -12, 30, 72],
-      [58, "bottom", -12, 48, 2, 16, 46, 64],
-      [84, "bottom", -15, 40, 0, -14, 36, 50],
-      [22, "bottom", -21, 54, 2, 10, 24, 80],
-      [70, "bottom", -22, 50, 1, -10, 28, 68],
-      [90, "top", -16, 44, 1, -10, -30, 66],   // top-right
-      [12, "top", -20, 36, 2, 12, -24, 76]     // top-left
-    ];
-    var now = Date.now() / 1000; // shared clock: the flow continues smoothly from page to page
-    var html = patches.map(function (p, i) {
-      return '<span class="fx-blob c' + p[4] + '" style="left:' + p[0] + "%;" + p[1] + ":" + p[2] + "%;--w:" + p[3] +
-        "vw;--fx:" + p[5] + "vw;--fy:" + p[6] + "px;animation-duration:" + p[7] + "s;animation-delay:" + (-((now + i * 9) % p[7])).toFixed(2) + 's"></span>';
-    }).join("");
-    var fx = document.createElement("div");
-    fx.className = "bg-fx";
-    fx.setAttribute("aria-hidden", "true");
-    fx.innerHTML = html;
-    document.body.insertBefore(fx, document.body.firstChild);
-  }
-
-  /* ---- Liquid Glass: the specular highlight follows the pointer (fine pointers only) ---- */
-  var GLASS_SEL = ".r-card, .person, .pub, .news-card, .inst, .honor, .link-card, .position-card, .album-grid figure, " +
-    ".pi-card, .profile-card, .address-card, .hiring-card, .scholar-link, .btn-outline, .btn-ghost, .chip, " +
-    ".year-nav-list button, .icon-btn, .search input, .back-top";
-  function glassPointer() {
-    if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    var pending = null, last = null;
-    document.addEventListener("pointermove", function (e) {
-      var el = e.target.closest ? e.target.closest(GLASS_SEL) : null;
-      if (!el) return;
-      last = { el: el, x: e.clientX, y: e.clientY };
-      if (pending) return;
-      pending = requestAnimationFrame(function () {
-        pending = null;
-        var r = last.el.getBoundingClientRect();
-        last.el.style.setProperty("--mx", Math.round(last.x - r.left) + "px");
-        last.el.style.setProperty("--my", Math.round(last.y - r.top) + "px");
-      });
-    }, { passive: true });
-  }
-
   /* ---- Small helpers shared by page scripts ---- */
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -349,8 +302,6 @@
     var page = document.body.getAttribute("data-page");
     renderHeader(page);
     renderFooter();
-    backgroundFx();
-    glassPointer();
     var hs = document.querySelector(".hero-spectrum");
     if (hs) heroSpectrum(hs);
     document.querySelectorAll(".page-hero-spec").forEach(pageSpectrum);

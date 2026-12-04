@@ -1793,3 +1793,340 @@ html.pt-arrive .reveal { transition: none !important; }
   .footer-logo.pcoss img { height: auto; width: 280px; max-width: 100%; }
   .footer-logo.ikkem img { height: 36px; }
 }
+
+/* =========================================================
+   Neumorphism theme
+   One soft, light grey-blue material: everything shares the page colour and is shaped
+   only by a pair of shadows (light from the top-left, dark to the bottom-right).
+   Raised = two outer shadows; pressed / recessed = two inner shadows.
+   Shadows alone are too faint to carry state, so every state also changes text:
+   selected = blue text + inset; focus = a visible blue outline; links stay blue.
+   Layout, sizes and photos are unchanged; this block only restyles surfaces.
+   ========================================================= */
+:root {
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+
+  --bg: #e4e9f0;
+  --surface: #e4e9f0;
+  --ink: #1b2433;
+  --ink-2: #343f52;
+  --muted: #566275;
+  --line: rgba(27, 36, 51, .1);
+  --line-2: rgba(27, 36, 51, .06);
+  --card-border: rgba(27, 36, 51, .08);
+  --card-border-strong: rgba(27, 36, 51, .22);
+  --accent: #1c5fd0;
+  --accent-ink: #1652b8;
+  --accent-soft: rgba(28, 95, 208, .1);
+  --primary: #1c5fd0;
+  --primary-hover: #1652b8;
+  --blue-600: #1652b8;
+  --img-plate: #ffffff;
+
+  /* the two shadow colours: lighter and darker than the page */
+  --neu-light: rgba(255, 255, 255, .92);
+  --neu-dark: rgba(150, 164, 188, .62);
+  --neu-edge: rgba(255, 255, 255, .5);       /* hairline on the lit edge, keeps shapes readable */
+  --raise-sm: 3px 3px 7px var(--neu-dark), -3px -3px 7px var(--neu-light);
+  --raise: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light);
+  --raise-lg: 10px 10px 24px var(--neu-dark), -10px -10px 24px var(--neu-light);
+  --inset-sm: inset 2px 2px 5px var(--neu-dark), inset -2px -2px 5px var(--neu-light);
+  --inset: inset 4px 4px 9px var(--neu-dark), inset -4px -4px 9px var(--neu-light);
+
+  --r-ctl: 14px;     /* buttons, inputs */
+  --r-card: 22px;    /* cards */
+  --r-panel: 28px;   /* large panels */
+
+  /* old glass material neutralised, so any leftover use renders as plain page colour */
+  --glass-bg: var(--bg); --glass-bg-strong: var(--bg); --glass-rim: transparent; --glass-spec: transparent;
+  --glass-spec-card: transparent; --glass-shadow: var(--raise); --glass-shadow-hover: var(--raise-lg);
+  --glass-tint-blue: linear-gradient(transparent, transparent); --glass-blur: none; --glass-blur-soft: none;
+  --sheen: transparent; --sheen-core: transparent;
+  --shadow-sm: var(--raise-sm); --shadow: var(--raise); --shadow-lg: var(--raise-lg);
+}
+
+body { background: var(--bg); color: var(--ink-2); font-family: var(--font-sans); letter-spacing: -0.005em; }
+h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
+.bg-fx { display: none; }
+
+/* ---------- Remove the glass layer completely ---------- */
+.site-header, .site-header .container, .nav, .toolbar, .theme-btn,
+.r-card, .person, .pub, .news-card, .inst, .honor, .link-card, .position-card, .pub-mini a.pm, .album-grid figure,
+.carousel-viewport, .pi-card, .profile-card, .address-card, .figure, .hiring-card, .stats-card, .scholar-link,
+.btn, .chip, .year-nav-list button, .icon-btn, .search input, .back-top, .mini-link, .icon-link {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.r-card::before, .person::before, .pub::before, .news-card::before, .inst::before, .honor::before, .link-card::before,
+.position-card::before, .pub-mini a.pm::before, .album-grid figure::before, .carousel-viewport::before, .pi-card::before,
+.profile-card::before, .address-card::before, .figure::before, .hiring-card::before, .stats-card::before, .scholar-link::before,
+.r-card::after, .person::after, .pub::after, .news-card::after, .inst::after, .honor::after, .link-card::after,
+.position-card::after, .pub-mini a.pm::after, .album-grid figure::after, .pi-card::after, .profile-card::after,
+.address-card::after, .hiring-card::after, .scholar-link::after, .site-header .container::before {
+  content: none; display: none; animation: none;
+}
+
+/* ---------- Focus: always a visible outline, never shadow only ---------- */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.btn:focus-visible, .chip:focus-visible, .year-nav-list button:focus-visible, .icon-btn:focus-visible,
+.theme-btn:focus-visible, .back-top:focus-visible, .mini-link:focus-visible, .icon-link:focus-visible,
+.nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.r-card:focus-visible, .link-card:focus-visible, a.news-card:focus-visible, .pub-mini a.pm:focus-visible,
+.scholar-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+/* ---------- Header: a raised strip of the same material ---------- */
+.site-header, .site-header.is-transparent, .site-header.is-scrolled {
+  background: var(--bg); border: 0;
+  box-shadow: 0 1px 0 var(--neu-edge) inset, 0 6px 14px -10px var(--neu-dark);
+}
+.site-header.is-scrolled { box-shadow: 0 1px 0 var(--neu-edge) inset, 0 8px 20px -10px var(--neu-dark); }
+.brand-name { font-weight: 700; }
+.brand-sub { font-weight: 500; color: var(--muted); }
+.nav { gap: 6px; }
+.nav a, .is-transparent .nav a { color: var(--ink-2); font-weight: 500; border-radius: 12px; }
+.nav a:hover, .is-transparent .nav a:hover { color: var(--ink); background: transparent; box-shadow: var(--raise-sm); }
+.nav a:active { transform: none; box-shadow: var(--inset-sm); }
+/* selected page: pressed in, blue, bold (not shadow alone) */
+.nav a.active, .is-transparent .nav a.active {
+  color: var(--accent-ink); font-weight: 650; background: transparent; box-shadow: var(--inset-sm);
+}
+.nav a.nav-cta, .is-transparent .nav a.nav-cta, .nav a.nav-cta.active {
+  background: var(--primary); color: #fff; font-weight: 600; border-radius: 12px; margin-left: 10px;
+  box-shadow: 3px 3px 8px var(--neu-dark), -3px -3px 8px var(--neu-light);
+}
+.nav a.nav-cta:hover, .is-transparent .nav a.nav-cta:hover { background: var(--primary-hover); color: #fff; transform: none; }
+.nav a.nav-cta:active { box-shadow: inset 2px 2px 5px rgba(0, 0, 0, .25), inset -2px -2px 5px rgba(255, 255, 255, .15); }
+.nav-toggle, .is-transparent .nav-toggle { color: var(--ink); border-radius: 12px; box-shadow: var(--raise-sm); background: var(--bg); }
+.nav-toggle:active { box-shadow: var(--inset-sm); }
+.theme-btn { background: var(--bg); color: var(--ink-2); box-shadow: var(--raise-sm); margin-left: 4px; }
+.theme-btn:hover { background: var(--bg); color: var(--accent-ink); }
+.theme-btn:active { transform: none; box-shadow: var(--inset-sm); }
+@media (max-width: 960px) {
+  .nav, .nav.open {
+    background: var(--bg); border-radius: var(--r-panel); padding: 14px; gap: 8px;
+    box-shadow: var(--raise-lg), 0 0 0 1px var(--neu-edge) inset;
+  }
+  .nav a, .is-transparent .nav a { border-radius: 14px; }
+  .nav a.active { background: transparent; color: var(--accent-ink); box-shadow: var(--inset-sm); }
+  .nav a.nav-cta, .is-transparent .nav a.nav-cta { margin: 8px 0 0; border-radius: 14px; }
+  .theme-btn { margin-left: auto; margin-right: 10px; }
+  .toc { background: var(--bg); border: 0; border-radius: var(--r-card); box-shadow: var(--raise); }
+}
+.toolbar { background: var(--bg); padding: 18px 0; }
+
+/* ---------- Surfaces: cards and panels are raised ---------- */
+.r-card, .person, .pub, .news-card, .inst, .honor, .link-card, .position-card, .pub-mini a.pm,
+.album-grid figure, .carousel-viewport, .pi-card, .profile-card, .address-card, .figure, .hiring-card,
+.stats-card, .scholar-link {
+  background: var(--bg); border: 1px solid var(--neu-edge); box-shadow: var(--raise);
+  transition: box-shadow .3s ease, color .2s ease;
+}
+.pi-card, .profile-card, .address-card, .hiring-card, .carousel-viewport, .stats-card { box-shadow: var(--raise-lg); border-radius: var(--r-panel); }
+.r-card { border-radius: var(--r-panel); }
+.person, .pub, .news-card, .inst, .honor, .link-card, .position-card, .pub-mini a.pm, .album-grid figure, .figure { border-radius: var(--r-card); }
+.scholar-link { border-radius: var(--r-ctl); }
+/* no lifting: hover deepens the shadow, press sinks the card in */
+.r-card:hover, .person:hover, .inst:hover, a.news-card:hover, .link-card:hover, .pub-mini a.pm:hover,
+.pub:hover, .position-card:hover, .scholar-link:hover {
+  transform: none; box-shadow: var(--raise-lg); border-color: var(--neu-edge);
+}
+.r-card:active, a.news-card:active, .link-card:active, .pub-mini a.pm:active, .scholar-link:active {
+  transform: none; box-shadow: var(--inset); transition-duration: .12s;
+}
+/* clickable cards also say so in text: their titles turn blue on hover */
+.r-card:hover h3, .link-card:hover, a.news-card:hover .text, .pub-mini a.pm:hover .pm-title, .scholar-link:hover { color: var(--accent-ink); }
+
+/* images sit in a slightly recessed plate */
+.r-card-media, .pub-thumb, .pm-thumb, .inst-img, .person-photo, .pi-photo { box-shadow: var(--inset-sm); }
+.r-card-media, .pub-thumb, .pm-thumb, .inst-img { background: var(--img-plate); }
+.person-photo, .pi-photo { background: var(--bg); }
+.person-photo .initials { color: rgba(28, 95, 208, .3); }
+.figure img { border-radius: 14px; }
+.mosaic figure { border-radius: var(--r-card); box-shadow: var(--raise); background: var(--bg); }
+.lab-cover { border-radius: var(--r-panel); box-shadow: var(--raise-lg); }
+
+/* roomier gaps so neighbouring shadows do not run into each other */
+.research-grid, .research-grid.research-grid-4 { gap: 28px; }
+.people-grid { gap: 26px; }
+.group-block .people-grid.faculty { gap: 30px; }
+.group-block .people-grid.rows { gap: 24px; }
+.inst-grid, .link-grid, .position-cards { gap: 24px; }
+.pub { margin-bottom: 20px; }
+.news-cards, .pub-mini { gap: 18px; }
+.honor-grid { gap: 18px; }
+.album-grid { column-gap: 24px; }
+.album-grid figure { margin-bottom: 24px; }
+.mosaic { gap: 20px; }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: var(--r-ctl); font-weight: 600; transition: box-shadow .2s ease, color .2s ease, background .2s ease; }
+.btn:hover { transform: none; }
+.btn-primary, .btn-dark, .hero .btn-primary {
+  background: var(--primary); color: #fff; border: 1px solid transparent;
+  box-shadow: 4px 4px 10px var(--neu-dark), -4px -4px 10px var(--neu-light);
+}
+.btn-primary:hover, .btn-dark:hover, .hero .btn-primary:hover { background: var(--primary-hover); color: #fff; transform: none;
+  box-shadow: 5px 5px 12px var(--neu-dark), -5px -5px 12px var(--neu-light); }
+.btn-primary:active, .btn-dark:active { transform: none; box-shadow: inset 3px 3px 7px rgba(0, 0, 0, .28), inset -2px -2px 6px rgba(255, 255, 255, .18); }
+
+/* secondary controls: raised in the page colour; pressed = inset */
+.btn-outline, .btn-ghost, .hero .btn-ghost, .chip, .year-nav-list button, .icon-btn, .back-top, .mini-link, .icon-link {
+  background: var(--bg); color: var(--ink); border: 1px solid var(--neu-edge); box-shadow: var(--raise-sm);
+  transition: box-shadow .2s ease, color .2s ease;
+}
+.btn-outline:hover, .btn-ghost:hover, .hero .btn-ghost:hover, .chip:hover, .year-nav-list button:hover,
+.icon-btn:hover, .back-top:hover, .mini-link:hover, .icon-link:hover {
+  background: var(--bg); color: var(--accent-ink); border-color: var(--neu-edge); transform: none; box-shadow: var(--raise);
+}
+.btn-outline:active, .btn-ghost:active, .chip:active, .year-nav-list button:active, .icon-btn:active,
+.back-top:active, .mini-link:active, .icon-link:active { transform: none; box-shadow: var(--inset-sm); }
+/* selected chip / year: pressed in + blue bold text */
+.chip.active, .year-nav-list button.active, .chip.active:hover, .year-nav-list button.active:hover {
+  background: var(--bg); color: var(--accent-ink); font-weight: 700; border-color: transparent; box-shadow: var(--inset);
+}
+.chip { border-radius: 12px; padding: 9px 18px; }
+.chips { gap: 14px; }
+.album-tabs { gap: 14px; }
+.year-nav-list { gap: 12px; }
+.year-nav-list button { border-radius: 12px; padding: 9px 0; }
+.icon-btn { width: 46px; height: 46px; }
+.carousel-arrows { gap: 14px; }
+.back-top { color: var(--accent-ink); }
+.mini-link { color: var(--accent-ink); border-radius: 10px; padding: 5px 12px; }
+.icon-link { color: var(--accent-ink); width: 30px; height: 30px; }
+.link-arrow, .r-card .link-arrow { color: var(--accent-ink); font-weight: 600; }
+.link-arrow:hover { color: var(--accent); }
+.pub-links { gap: 12px; }
+.person-foot { gap: 12px; }
+
+/* ---------- Inputs: recessed ---------- */
+.search input {
+  background: var(--bg); border: 1px solid transparent; border-radius: var(--r-ctl); box-shadow: var(--inset); color: var(--ink);
+}
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search input:hover { box-shadow: var(--inset); }
+.search input:focus { border-color: var(--accent); box-shadow: var(--inset), 0 0 0 3px var(--accent-soft); outline: none; }
+.search svg { color: var(--muted); z-index: 1; }
+
+/* ---------- Carousel dots: a recessed track; the current one is a blue raised pill ---------- */
+.carousel-dots { gap: 10px; }
+.carousel-dots button::before { background: var(--bg); box-shadow: var(--inset-sm); height: 8px; top: 8px; border-radius: 999px; }
+.carousel-dots button.active::before { background: var(--accent); box-shadow: 1px 1px 3px var(--neu-dark), -1px -1px 3px var(--neu-light); }
+.carousel-count { color: var(--muted); font-weight: 500; }
+
+/* ---------- Small parts ---------- */
+.tag { background: var(--bg); box-shadow: var(--inset-sm); color: var(--accent-ink); font-weight: 650; padding: 3px 11px; }
+.tag.paper { background: var(--bg); color: var(--accent-ink); }
+.tag.event { background: var(--bg); color: #06704f; }
+.tag.award { background: var(--bg); color: #9a4a06; }
+.eyebrow { color: var(--accent-ink); font-weight: 650; }
+.callout { background: var(--bg); border: 0; border-left: 3px solid var(--accent); border-radius: 0 var(--r-card) var(--r-card) 0; box-shadow: var(--inset); }
+.contact-list { gap: 14px; }
+.contact-list li { background: var(--bg); border: 0; border-radius: var(--r-ctl); box-shadow: var(--inset-sm); }
+.position-card .ic { background: var(--bg); color: var(--accent-ink); box-shadow: var(--raise-sm); }
+.hiring-card { color: var(--ink-2); }
+.hiring-card h3 { color: var(--ink); }
+.hiring-card a { color: var(--accent-ink); }
+.timeline::before { background: var(--bg); box-shadow: var(--inset-sm); width: 4px; left: 6px; border-radius: 4px; }
+.timeline li::before { background: var(--accent); border: 4px solid var(--bg); box-shadow: var(--raise-sm); }
+.pi-facts li::before { background: var(--accent); }
+.toc ol { border-left: 0; box-shadow: inset 2px 0 0 var(--line); }
+.toc li a { border-left: 3px solid transparent; }
+.toc li a.active { border-left-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
+.news-item { border-top: 1px solid var(--line); }
+.news-item:last-child { border-bottom: 1px solid var(--line); }
+.news-year-label { color: var(--muted); -webkit-text-stroke: 0; text-shadow: 1px 1px 0 var(--neu-light); }
+.pub-year-head::after { background: var(--line); }
+.service-list li { border-bottom-color: var(--line); }
+.stat + .stat::before { background: var(--line); }
+.pub-cite mark { background: rgba(255, 196, 0, .35); }
+.page-hero-spec { opacity: .22; }
+.crumbs, .crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--accent-ink); }
+a { color: var(--accent-ink); }
+a:hover { color: var(--accent); }
+.site-footer a:hover, .hiring-card a:hover { text-decoration: underline; }
+
+/* ---------- Footer: the same material, set off by a soft groove ---------- */
+.site-footer {
+  background: var(--bg); color: var(--muted); border-top: 0;
+  box-shadow: inset 0 8px 14px -10px var(--neu-dark), inset 0 1px 0 var(--neu-edge);
+}
+.site-footer h4 { color: var(--ink); font-weight: 650; }
+.site-footer a { color: var(--ink-2); }
+.site-footer a:hover { color: var(--accent-ink); }
+.site-footer .brand, .site-footer .brand-name { color: var(--ink); }
+.site-footer .brand-sub, .site-footer .footer-about { color: var(--muted); }
+.site-footer .footer-bottom { border-top: 1px solid var(--line); color: var(--muted); }
+.footer-logos { border-top: 1px solid var(--line); }
+/* the affiliation logos are white artwork: shown dark on the light footer */
+.footer-logo img { filter: brightness(0); }
+.footer-logo { opacity: .62; }
+.footer-logo:hover, .footer-logo:focus-visible { opacity: .9; }
+
+/* ---------- Lightbox stays dark ---------- */
+.lightbox { background: rgba(16, 22, 32, .9); }
+.lightbox-close { background: rgba(255, 255, 255, .14); }
+
+/* ---------- Dark theme: the same idea, shadows recomputed for a dark slate base ---------- */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #262c36;
+    --surface: #262c36;
+    --ink: #eef2f7;
+    --ink-2: #ccd4df;
+    --muted: #9da8b7;
+    --line: rgba(255, 255, 255, .09);
+    --line-2: rgba(255, 255, 255, .06);
+    --card-border: rgba(255, 255, 255, .07);
+    --card-border-strong: rgba(255, 255, 255, .24);
+    --accent: #6aa8ff;
+    --accent-ink: #84b8ff;
+    --accent-soft: rgba(106, 168, 255, .16);
+    --primary: #2f74e0;
+    --primary-hover: #3d82ee;
+    --blue-600: #84b8ff;
+    --neu-light: rgba(255, 255, 255, .055);
+    --neu-dark: rgba(8, 11, 16, .62);
+    --neu-edge: rgba(255, 255, 255, .045);
+  }
+  .site-header, .site-header.is-transparent, .site-header.is-scrolled { box-shadow: 0 1px 0 var(--neu-edge) inset, 0 6px 16px -8px var(--neu-dark); }
+  .nav a:hover, .is-transparent .nav a:hover { color: #fff; }
+  .nav a.active, .is-transparent .nav a.active { color: var(--accent-ink); }
+  .nav a.nav-cta:active, .btn-primary:active, .btn-dark:active { box-shadow: inset 3px 3px 7px rgba(0, 0, 0, .45), inset -2px -2px 6px rgba(255, 255, 255, .08); }
+  .person-photo .initials { color: rgba(132, 184, 255, .35); }
+  .tag.event { color: #6ee7b7; }
+  .tag.award { color: #fcd34d; }
+  .pub-cite mark { background: rgba(255, 196, 0, .28); color: #fff; }
+  .site-footer { box-shadow: inset 0 8px 16px -10px var(--neu-dark), inset 0 1px 0 var(--neu-edge); }
+  .news-year-label { text-shadow: none; }
+  .footer-logo img { filter: none; }
+  .footer-logo { opacity: .78; }
+  .footer-logo:hover, .footer-logo:focus-visible { opacity: 1; }
+  .timeline li::before { background: var(--accent); }
+  .theme-btn { box-shadow: var(--raise-sm); }
+  .icon-link { background: var(--bg); }
+  .mini-link { background: var(--bg); box-shadow: var(--raise-sm); }
+  .contact-list li { background: var(--bg); box-shadow: var(--inset-sm); }
+  a:hover { color: var(--accent); }
+  @media (max-width: 960px) {
+    .nav, .nav.open { background: var(--bg); box-shadow: var(--raise-lg), 0 0 0 1px var(--neu-edge) inset; }
+    .nav a.active { background: transparent; color: var(--accent-ink); }
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  /* keep the 16px phone padding when the header is in its scrolled / menu-open state too
+     (an older rule for .is-scrolled set 24px and made the group name wrap) */
+  .site-header .container, .site-header.is-scrolled .container { padding: 0 16px; }
+  /* home highlights: eight dots stay on one line beside the arrows */
+  .carousel:not(.lab-intro) .carousel-dots { gap: 8px; flex-wrap: nowrap; }
+  .carousel:not(.lab-intro) .carousel-dots button { width: 16px; }
+  .carousel:not(.lab-intro) .carousel-dots button.active { width: 30px; }
+}
+
+/* ---------- Reduced transparency: nothing is translucent anymore; keep the same look ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root { --glass-bg: var(--bg); --glass-bg-strong: var(--bg); }
+}
