@@ -164,6 +164,31 @@
       '<path d="' + d + '" fill="none" stroke="url(#specGrad)" stroke-width="2"/></svg>';
   }
 
+  /* ---- Pinned page title: once the page title scrolls under the header, a small glass chip
+     with the page name stays at the top-left below the header ---- */
+  function pageBar() {
+    var hero = document.querySelector(".page-hero-pin");
+    var h1 = hero && hero.querySelector("h1");
+    if (!h1) return;
+    document.documentElement.classList.add("has-pagebar");
+    var bar = document.createElement("div");
+    bar.className = "page-bar";
+    bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = '<div class="page-bar-inner"><span class="page-bar-title">' + esc(h1.textContent) + "</span></div>";
+    var header = document.getElementById("site-header");
+    header.parentNode.insertBefore(bar, header.nextSibling);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var hh = header.getBoundingClientRect().height;
+      var r = h1.getBoundingClientRect();
+      bar.classList.toggle("show", r.bottom <= hh + 6);
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   /* ---- Lightbox ---- */
   var lb;
   function openLightbox(src, alt) {
@@ -354,6 +379,7 @@
     var hs = document.querySelector(".hero-spectrum");
     if (hs) heroSpectrum(hs);
     document.querySelectorAll(".page-hero-spec").forEach(pageSpectrum);
+    pageBar();
     document.querySelectorAll("[data-icon]").forEach(function (e) { e.innerHTML = ICONS[e.getAttribute("data-icon")] || ""; });
     backToTop();
     initReveal();

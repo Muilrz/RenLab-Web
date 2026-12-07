@@ -1808,3 +1808,85 @@ html.pt-arrive .reveal { transition: none !important; }
 /* Lab Tour: a little more room below the large cover photo before the slideshow */
 .page-hero-sm.page-hero-compact + .section { padding-top: 56px; }
 @media (max-width: 760px) { .page-hero-sm.page-hero-compact + .section { padding-top: 36px; } }
+
+/* =========================================================
+   Pinned page title (Research, Publications, News, Gallery): once the page title scrolls
+   under the header, a small glass chip with the page name stays at the top-left.
+   ========================================================= */
+/* Pinned page title: a small glass chip at the top-left, just below the header */
+:root { --pagebar-h: 44px; }   /* space the chip takes below the header (chip + gap) */
+.page-bar {
+  position: fixed; z-index: 49; top: calc(var(--header-h) + 10px);
+  left: max(16px, calc((100% - var(--container)) / 2 + 24px));
+  display: inline-flex; align-items: center; padding: 7px 16px 7px 13px; border-radius: 999px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.96); transform-origin: left center; pointer-events: none;
+  transition: opacity .25s ease, transform .4s var(--ease-spring), visibility 0s linear .4s;
+}
+.page-bar::before {   /* bright glass rim, as on the cards */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+.page-bar.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .4s var(--ease-spring); }
+.page-bar-inner { display: flex; align-items: center; }
+.page-bar-title { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.page-bar-title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.site-header.menu-open ~ .page-bar { opacity: 0; visibility: hidden; }
+@media (max-width: 600px) {
+  .page-bar { left: 16px; top: calc(var(--header-h) + 8px); padding: 6px 14px 6px 12px; }
+  .page-bar-title { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .page-bar, .page-bar.show { transition: opacity .2s ease, visibility 0s; transform: none; } }
+
+/* With the bar pinned, sticky side panels and in-page jumps sit below it */
+html.has-pagebar { scroll-padding-top: calc(var(--header-h) + var(--pagebar-h) + 16px); }
+.has-pagebar .toc, .has-pagebar .year-nav, .has-pagebar .news-year-label { top: calc(var(--header-h) + var(--pagebar-h) + 16px); }
+
+/* News: each year sits on a small glass tile; the digits carry the blue accent gradient */
+.news-year-label {
+  justify-self: start; position: sticky; isolation: isolate;
+  padding: 12px 16px 10px; border-radius: 22px; font-size: 40px; line-height: 1; letter-spacing: -0.04em;
+  color: var(--ink); -webkit-text-stroke: 0;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+.news-year-label::before {   /* bright glass rim */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+.news-year-label span {
+  display: block; font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, #59adff 0%, #0071e3 55%, #0a4fb0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  .news-year-label span { background: linear-gradient(135deg, #a8d4ff 0%, #4da6ff 50%, #2f86f0 100%); -webkit-background-clip: text; background-clip: text; }
+}
+@media (max-width: 760px) {
+  .news-year-label { position: static; font-size: 30px; padding: 10px 14px 8px; border-radius: 18px; }
+}
+
+/* Publications: the search bar sticks below the glass title chip, level with the year list.
+   Once stuck it gets a glass backing so the count stays readable over the cards. The padding
+   is there in both states (with matching negative margins) so nothing shifts when it sticks. */
+.has-pagebar .pub-tools {
+  position: sticky; top: calc(var(--header-h) + var(--pagebar-h) + 16px); z-index: 6;
+  margin: 0 -8px 12px; padding: 8px 14px 8px 8px; border-radius: 30px;
+  transition: background .3s ease, box-shadow .3s ease;
+}
+.has-pagebar .pub-tools.is-stuck {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+@media (max-width: 900px) {
+  .has-pagebar .pub-tools { padding: 8px; border-radius: 28px; gap: 6px 12px; }
+  .has-pagebar .pub-tools .pub-count { padding-left: 10px; }
+}
