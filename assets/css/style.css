@@ -1846,14 +1846,18 @@ html.pt-arrive .reveal { transition: none !important; }
 html.has-pagebar { scroll-padding-top: calc(var(--header-h) + var(--pagebar-h) + 16px); }
 .has-pagebar .toc, .has-pagebar .year-nav, .has-pagebar .news-year-label { top: calc(var(--header-h) + var(--pagebar-h) + 16px); }
 
-/* News: each year sits on a small glass tile; the digits carry the blue accent gradient */
+/* News: each year sits on a small glass tile (translucent, glossy top, a faint blue glow along the
+   inner bottom edge, bright rim); the digits carry the blue accent gradient */
 .news-year-label {
-  justify-self: start; position: sticky; isolation: isolate;
-  padding: 12px 16px 10px; border-radius: 22px; font-size: 40px; line-height: 1; letter-spacing: -0.04em;
+  justify-self: start; position: sticky; isolation: isolate; overflow: hidden;
+  padding: 9px 14px 8px; border-radius: 18px; font-size: 30px; line-height: 1; letter-spacing: -0.035em;
   color: var(--ink); -webkit-text-stroke: 0;
-  background: var(--glass-bg-strong);
-  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-shadow);
+  background: linear-gradient(150deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .22) 55%, rgba(255, 255, 255, .42) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%); backdrop-filter: blur(18px) saturate(200%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95), inset 1px 0 0 rgba(255, 255, 255, .5),
+    inset 0 -10px 18px -10px rgba(0, 113, 227, .22),
+    0 1px 2px rgba(10, 30, 70, .06), 0 12px 28px -16px rgba(10, 30, 70, .32);
 }
 .news-year-label::before {   /* bright glass rim */
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
@@ -1861,16 +1865,28 @@ html.has-pagebar { scroll-padding-top: calc(var(--header-h) + var(--pagebar-h) +
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
 }
+.news-year-label::after {    /* glossy reflection across the upper half */
+  content: ""; position: absolute; left: 6%; right: 6%; top: 2px; height: 46%; z-index: -1; pointer-events: none;
+  border-radius: 14px 14px 40% 40% / 14px 14px 100% 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0));
+}
 .news-year-label span {
   display: block; font-variant-numeric: tabular-nums;
   background: linear-gradient(135deg, #59adff 0%, #0071e3 55%, #0a4fb0 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 @media (prefers-color-scheme: dark) {
+  .news-year-label {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .04) 55%, rgba(255, 255, 255, .1) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 1px 0 0 rgba(255, 255, 255, .08),
+      inset 0 -10px 18px -10px rgba(41, 151, 255, .3), 0 12px 28px -16px rgba(0, 0, 0, .75);
+  }
+  .news-year-label::after { background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0)); }
   .news-year-label span { background: linear-gradient(135deg, #a8d4ff 0%, #4da6ff 50%, #2f86f0 100%); -webkit-background-clip: text; background-clip: text; }
 }
 @media (max-width: 760px) {
-  .news-year-label { position: static; font-size: 30px; padding: 10px 14px 8px; border-radius: 18px; }
+  .news-year-label { position: static; font-size: 24px; padding: 8px 12px 7px; border-radius: 15px; }
+  .news-year-label::after { border-radius: 11px 11px 40% 40% / 11px 11px 100% 100%; }
 }
 
 /* Publications: the search bar sticks below the glass title chip, level with the year list.
