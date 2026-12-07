@@ -1793,3 +1793,15 @@ html.pt-arrive .reveal { transition: none !important; }
   .footer-logo.pcoss img { height: auto; width: 280px; max-width: 100%; }
   .footer-logo.ikkem img { height: 36px; }
 }
+
+/* Compact page header (Research, Publications, News, Gallery): title only, smaller,
+   content follows closely. The decorative spectrum line would be cut off in a header
+   this short, so it is hidden. */
+.page-hero.page-hero-compact { padding: calc(var(--header-h) + 40px) 0 0; }
+.page-hero.page-hero-compact h1 { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+.page-hero-compact .page-hero-spec { display: none; }
+.page-hero-compact + .section { padding-top: 32px; }
+@media (max-width: 760px) {
+  .page-hero.page-hero-compact { padding-top: calc(var(--header-h) + 28px); }
+  .page-hero-compact + .section { padding-top: 24px; }
+}
