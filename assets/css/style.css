@@ -1805,3 +1805,6 @@ html.pt-arrive .reveal { transition: none !important; }
   .page-hero.page-hero-compact { padding-top: calc(var(--header-h) + 28px); }
   .page-hero-compact + .section { padding-top: 24px; }
 }
+/* Lab Tour: a little more room below the large cover photo before the slideshow */
+.page-hero-sm.page-hero-compact + .section { padding-top: 56px; }
+@media (max-width: 760px) { .page-hero-sm.page-hero-compact + .section { padding-top: 36px; } }
