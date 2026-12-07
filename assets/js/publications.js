@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
     state.year = b.dataset.y === "all" ? "all" : +b.dataset.y;
     history.replaceState(null, "", state.year === "all" ? location.pathname : "#" + state.year);
     render();
-    var top = document.querySelector(".pub-layout").getBoundingClientRect().top + window.scrollY - 100;
+    var top = document.querySelector(".pub-layout").getBoundingClientRect().top + window.scrollY - 128; // header + pinned title bar
     if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
   });
 

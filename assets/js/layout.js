@@ -151,17 +151,108 @@
       '<path class="trace" d="' + d + '"/>' + lab + "</svg>";
   }
 
+  /* ---- Inner-page spectrum: a realistic Raman spectrum drawn from real peak tables ----
+     Each page shows a different molecule. Peaks are Lorentzians at their literature positions
+     (wavenumber cm-1, relative intensity, FWHM cm-1) on a gently curved fluorescence background,
+     with a little seeded shot noise so the trace looks measured rather than drawn. */
+  var SPECTRA = {
+    // Rhodamine 6G, SERS
+    research: { range: [400, 1800], tick: 200, seed: 7, bg: [0.10, 0.06, 0.05],
+      peaks: [[612, 0.62, 12], [774, 0.36, 12], [1127, 0.30, 12], [1183, 0.40, 13], [1310, 0.42, 14],
+        [1363, 0.95, 13], [1509, 1.0, 13], [1575, 0.46, 14], [1650, 0.80, 14]],
+      labels: [612, 1363, 1509, 1650] },
+    // 4-mercaptobenzoic acid, SERS
+    publications: { range: [400, 1800], tick: 200, seed: 11, bg: [0.08, 0.05, 0.03],
+      peaks: [[525, 0.10, 16], [845, 0.10, 16], [1015, 0.12, 10], [1077, 0.95, 10], [1140, 0.14, 12],
+        [1182, 0.18, 12], [1380, 0.10, 22], [1420, 0.12, 22], [1588, 1.0, 12]],
+      labels: [1077, 1588] },
+    // Graphene: D, G, D' and 2D bands
+    news: { range: [1200, 2900], tick: 300, seed: 5, bg: [0.06, 0.03, 0.02],
+      peaks: [[1350, 0.18, 30], [1582, 0.55, 16], [1620, 0.08, 12], [2450, 0.05, 40], [2690, 1.0, 32]],
+      labels: [1350, 1582, 2690] },
+    // Pyridine adsorbed on silver, SERS
+    gallery: { range: [500, 1700], tick: 200, seed: 3, bg: [0.12, 0.05, 0.06],
+      peaks: [[623, 0.18, 12], [1008, 1.0, 9], [1036, 0.72, 9], [1068, 0.10, 10], [1148, 0.08, 12],
+        [1215, 0.16, 12], [1482, 0.06, 14], [1595, 0.30, 12]],
+      labels: [1008, 1595] }
+  };
+
   function pageSpectrum(el) {
-    var W = 640, H = 200, base = 190;
-    var seed = (document.body.getAttribute("data-page") || "x").length;
-    var peaks = [];
-    for (var i = 0; i < 7; i++) {
-      peaks.push([0.1 + i * 0.13 + ((seed * (i + 3)) % 7) * 0.006, 0.15 + ((seed * (i + 1) * 7) % 10) / 14, 0.006 + (i % 3) * 0.004]);
+    var S = SPECTRA[document.body.getAttribute("data-page")] || SPECTRA.research;
+    var W = 720, H = 276, x0 = 20, x1 = W - 20, base = 206, amp = 158, N = 680;
+    var lo = S.range[0], hi = S.range[1];
+    var s = S.seed * 9301 + 49297;
+    function rnd() { s = (s * 9301 + 49297) % 233280; return s / 233280; }
+    function clean(wn) {
+      var t = (wn - lo) / (hi - lo), v = S.bg[0] + S.bg[1] * t + S.bg[2] * t * t;
+      for (var k = 0; k < S.peaks.length; k++) {
+        var p = S.peaks[k], d = (wn - p[0]) / (p[2] / 2);
+        v += p[1] / (1 + d * d);
+      }
+      return v;
     }
-    var d = toPath(spectrumPath(W, 150, peaks, base, 400));
-    el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" aria-hidden="true">' + GRAD +
-      '<path d="' + d + "L" + W + " " + H + "L0 " + H + 'Z" fill="url(#specFill)"/>' +
-      '<path d="' + d + '" fill="none" stroke="url(#specGrad)" stroke-width="2"/></svg>';
+    var vals = [], max = 0, i;
+    for (i = 0; i <= N; i++) {
+      var v = clean(lo + (hi - lo) * i / N);
+      v += (rnd() + rnd() - 1) * 0.012 * Math.sqrt(v + 0.2);   // shot noise grows with signal
+      vals.push(v);
+      if (v > max) max = v;
+    }
+    function X(wn) { return x0 + (x1 - x0) * (wn - lo) / (hi - lo); }
+    function Y(v) { return base - v / max * amp; }
+    var d = "";
+    for (i = 0; i <= N; i++) d += (i ? "L" : "M") + (x0 + (x1 - x0) * i / N).toFixed(1) + " " + Y(vals[i]).toFixed(1);
+
+    var axisY = base + 12, axis = '<line class="ps-axis" x1="' + x0 + '" x2="' + x1 + '" y1="' + axisY + '" y2="' + axisY + '"/>';
+    for (var wn = Math.ceil(lo / S.tick) * S.tick; wn <= hi; wn += S.tick) {
+      var tx = X(wn).toFixed(1);
+      axis += '<line class="ps-axis" x1="' + tx + '" x2="' + tx + '" y1="' + axisY + '" y2="' + (axisY + 5) + '"/>' +
+        '<text class="ps-tick" x="' + tx + '" y="' + (axisY + 22) + '" text-anchor="middle">' + wn + "</text>";
+    }
+    axis += '<text class="ps-tick ps-unit" x="' + x1 + '" y="' + (axisY + 44) + '" text-anchor="end">Raman shift (cm⁻¹)</text>';
+
+    var labels = S.labels.map(function (wn, j) {
+      var px = X(wn).toFixed(1), py = Y(clean(wn)) - 8;
+      var delay = (1.6 + j * 0.15).toFixed(2);
+      return '<g class="ps-peak" style="animation-delay:' + delay + 's">' +
+        '<line x1="' + px + '" x2="' + px + '" y1="' + py.toFixed(1) + '" y2="' + (py - 12).toFixed(1) + '"/>' +
+        '<text x="' + px + '" y="' + (py - 17).toFixed(1) + '" text-anchor="middle">' + wn + "</text></g>";
+    }).join("");
+
+    el.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" aria-hidden="true">' +
+      '<defs><linearGradient id="psGrad" x1="0" x2="1"><stop offset="0" stop-color="#7cbcff"/><stop offset=".5" stop-color="#2f8cf0"/><stop offset="1" stop-color="#1667c9"/></linearGradient>' +
+      '<linearGradient id="psFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2f8cf0" stop-opacity=".18"/><stop offset="1" stop-color="#2f8cf0" stop-opacity="0"/></linearGradient></defs>' +
+      axis +
+      '<path class="ps-area" d="' + d + "L" + x1 + " " + base + "L" + x0 + " " + base + 'Z"/>' +
+      '<path class="ps-trace" pathLength="1" d="' + d + '"/>' + labels + "</svg>";
+  }
+
+  /* ---- Large-title pages: once the big title scrolls under the header, a slim bar with the
+     page title stays pinned below the header; the big header fades as it scrolls away ---- */
+  function pageBar() {
+    var hero = document.querySelector(".page-hero-collapse");
+    var h1 = hero && hero.querySelector("h1");
+    if (!h1) return;
+    document.documentElement.classList.add("has-pagebar");
+    var bar = document.createElement("div");
+    bar.className = "page-bar";
+    bar.setAttribute("aria-hidden", "true");
+    bar.innerHTML = '<div class="page-bar-inner"><span class="page-bar-title">' + esc(h1.textContent) + "</span></div>";
+    var header = document.getElementById("site-header");
+    header.parentNode.insertBefore(bar, header.nextSibling);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var hh = header.getBoundingClientRect().height;
+      var r = h1.getBoundingClientRect();
+      bar.classList.toggle("show", r.bottom <= hh + 6);
+      var span = Math.max(1, hero.offsetHeight - hh);
+      var k = Math.min(1, Math.max(0, window.scrollY / span));
+      hero.style.setProperty("--k", k.toFixed(3));   // CSS fades the title, text and spectrum with it
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* ---- Lightbox ---- */
@@ -354,6 +445,7 @@
     var hs = document.querySelector(".hero-spectrum");
     if (hs) heroSpectrum(hs);
     document.querySelectorAll(".page-hero-spec").forEach(pageSpectrum);
+    pageBar();
     document.querySelectorAll("[data-icon]").forEach(function (e) { e.innerHTML = ICONS[e.getAttribute("data-icon")] || ""; });
     backToTop();
     initReveal();

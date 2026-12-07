@@ -1808,3 +1808,81 @@ html.pt-arrive .reveal { transition: none !important; }
 /* Lab Tour: a little more room below the large cover photo before the slideshow */
 .page-hero-sm.page-hero-compact + .section { padding-top: 56px; }
 @media (max-width: 760px) { .page-hero-sm.page-hero-compact + .section { padding-top: 36px; } }
+
+/* =========================================================
+   Large-title headers (Research, Publications, News, Gallery)
+   Opening view: big title, intro line and a real Raman spectrum on the right.
+   On scroll the header fades as it moves away (--k, 0→1, set by layout.js) and a slim bar
+   with the page title stays pinned top-left below the header.
+   ========================================================= */
+.page-hero.page-hero-collapse { padding: calc(var(--header-h) + 64px) 0 56px; }
+.page-hero-collapse .container { opacity: calc(1 - var(--k, 0) * .85); }
+.page-hero-collapse p { max-width: min(600px, 54%); }
+.page-hero-collapse + .section { padding-top: 40px; }
+
+/* Spectrum: sits on the right of the page grid, beside the text */
+.page-hero-collapse .page-hero-spec {
+  position: absolute; z-index: 0; pointer-events: none;
+  right: max(16px, calc((100% - var(--container)) / 2 + 8px)); bottom: 28px; left: auto;
+  width: min(44%, 540px); height: auto;
+  opacity: calc(var(--spec-op, 1) * (1 - var(--k, 0)));
+}
+.page-hero-collapse .page-hero-spec svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ps-trace { fill: none; stroke: url(#psGrad); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; animation: psDraw 2.4s cubic-bezier(.6, .1, .2, 1) .2s forwards; }
+.ps-area { fill: url(#psFill); opacity: 0; animation: fadeIn 1.2s ease 1.6s forwards; }
+.ps-axis { stroke: var(--peak-line); stroke-width: 1; }
+.ps-tick { font: 500 14px var(--font-mono); fill: var(--peak-label); }
+.ps-unit { font-family: var(--font-sans); font-size: 14px; }
+.ps-peak { opacity: 0; animation: fadeIn .7s ease forwards; }
+.ps-peak line { stroke: var(--peak-line); stroke-width: 1; stroke-dasharray: 2 3; }
+.ps-peak text { font: 600 14px var(--font-mono); fill: var(--peak-label); }
+@keyframes psDraw { to { stroke-dashoffset: 0; } }
+
+@media (max-width: 960px) {
+  /* narrower screens: the spectrum sits below the text as its own small graphic (never behind words) */
+  .page-hero.page-hero-collapse { display: flex; flex-direction: column; }
+  .page-hero-collapse .page-hero-spec {
+    order: 2; position: relative; right: auto; bottom: auto;
+    width: calc(100% - 48px); max-width: 560px; margin: 20px 24px 0; --spec-op: .85;
+  }
+  .page-hero-collapse .ps-unit { display: none; }
+  .page-hero-collapse p { max-width: 640px; }
+}
+@media (max-width: 600px) {
+  .page-hero-collapse .page-hero-spec { width: calc(100% - 32px); margin: 16px 16px 0; }
+}
+@media (max-width: 760px) {
+  .page-hero.page-hero-collapse { padding: calc(var(--header-h) + 40px) 0 16px; }
+  .page-hero-collapse + .section { padding-top: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-trace { animation: none; stroke-dashoffset: 0; }
+  .ps-area, .ps-peak { animation: none; opacity: 1; }
+}
+
+/* Pinned page title bar, below the header */
+:root { --pagebar-h: 44px; }
+.page-bar {
+  position: fixed; left: 0; right: 0; top: var(--header-h); z-index: 49; height: var(--pagebar-h);
+  display: flex; align-items: center;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: inset 0 -1px 0 var(--line), 0 10px 26px -22px rgba(10, 30, 70, .4);
+  opacity: 0; visibility: hidden; transform: translateY(-8px); pointer-events: none;
+  transition: opacity .25s ease, transform .35s var(--ease-out), visibility 0s linear .35s;
+}
+.page-bar.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .35s var(--ease-out); }
+.page-bar-inner { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 24px; display: flex; align-items: center; }
+.page-bar-title { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.page-bar-title::before { content: ""; width: 3px; height: 15px; border-radius: 2px; background: var(--accent); }
+.site-header.menu-open ~ .page-bar { opacity: 0; visibility: hidden; }
+@media (max-width: 600px) {
+  :root { --pagebar-h: 40px; }
+  .page-bar-inner { padding: 0 16px; }
+  .page-bar-title { font-size: 14.5px; }
+}
+
+/* With the bar pinned, sticky side panels and in-page jumps sit below it */
+html.has-pagebar { scroll-padding-top: calc(var(--header-h) + var(--pagebar-h) + 16px); }
+.has-pagebar .toc, .has-pagebar .year-nav, .has-pagebar .news-year-label { top: calc(var(--header-h) + var(--pagebar-h) + 24px); }
