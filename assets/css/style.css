@@ -1920,3 +1920,21 @@ html.has-pagebar { scroll-padding-top: calc(var(--header-h) + var(--pagebar-h) +
 @media (max-width: 760px) {
   .news-year-label { position: static; font-size: 30px; padding: 10px 14px 8px; border-radius: 18px; }
 }
+
+/* Publications: the search bar sticks below the glass title chip, level with the year list.
+   Once stuck it gets a glass backing so the count stays readable over the cards. The padding
+   is there in both states (with matching negative margins) so nothing shifts when it sticks. */
+.has-pagebar .pub-tools {
+  position: sticky; top: calc(var(--header-h) + var(--pagebar-h) + 16px); z-index: 6;
+  margin: 0 -8px 12px; padding: 8px 14px 8px 8px; border-radius: 30px;
+  transition: background .3s ease, box-shadow .3s ease;
+}
+.has-pagebar .pub-tools.is-stuck {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+@media (max-width: 900px) {
+  .has-pagebar .pub-tools { padding: 8px; border-radius: 28px; gap: 6px 12px; }
+  .has-pagebar .pub-tools .pub-count { padding-left: 10px; }
+}

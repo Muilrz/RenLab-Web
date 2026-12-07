@@ -35,6 +35,16 @@ document.addEventListener("DOMContentLoaded", function () {
     if (window.scrollY > top) window.scrollTo({ top: top, behavior: "smooth" });
   });
 
+  // The search bar sticks below the title chip; mark it while stuck so it gets its glass backing
+  var tools = document.querySelector(".pub-tools");
+  function stuck() {
+    var top = parseFloat(getComputedStyle(tools).top);
+    tools.classList.toggle("is-stuck", window.scrollY > 0 && tools.getBoundingClientRect().top <= top + 0.5);
+  }
+  window.addEventListener("scroll", stuck, { passive: true });
+  window.addEventListener("resize", stuck);
+  stuck();
+
   var input = document.getElementById("pub-search");
   var t;
   input.addEventListener("input", function () {
