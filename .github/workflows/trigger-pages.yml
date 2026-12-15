@@ -1,0 +1,19 @@
+# A push to neumorphism re-runs the site deployment (pages.yml) on main, which
+# rebuilds both the live site and the /neumorphism/ preview. Deploying always runs
+# from main, because the github-pages environment only accepts the default branch.
+name: Update neumorphism preview
+
+on:
+  push:
+    branches: [neumorphism]
+
+permissions:
+  actions: write
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh workflow run pages.yml --ref main --repo "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
