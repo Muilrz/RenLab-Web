@@ -2142,22 +2142,23 @@ a { color: var(--accent-ink); }
 a:hover { color: var(--accent); }
 .site-footer a:hover, .hiring-card a:hover { text-decoration: underline; }
 
-/* ---------- Footer: the same material, set off by a soft groove ---------- */
+/* ---------- Footer: dark slate in both light and dark mode, set into the page by a soft groove ---------- */
+:root { --footer-dark: #232a36; }
 .site-footer {
-  background: var(--bg); color: var(--muted); border-top-color: transparent;
-  box-shadow: inset 0 8px 14px -10px var(--neu-dark), inset 0 1px 0 var(--neu-edge);
+  background: var(--footer-dark); color: rgba(226, 233, 243, .62); border-top-color: transparent;
+  box-shadow: inset 0 10px 18px -12px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .06);
 }
-.site-footer h4 { color: var(--ink); }
-.site-footer a { color: var(--ink-2); }
-.site-footer a:hover { color: var(--accent-ink); }
-.site-footer .brand, .site-footer .brand-name { color: var(--ink); }
-.site-footer .brand-sub, .site-footer .footer-about { color: var(--muted); }
-.site-footer .footer-bottom { border-top-color: var(--line); color: var(--muted); }
-.footer-logos { border-top-color: var(--line); }
-/* the affiliation logos are white artwork: shown dark on the light footer */
-.footer-logo img { filter: brightness(0); }
-.footer-logo { opacity: .62; }
-.footer-logo:hover, .footer-logo:focus-visible { opacity: .9; }
+.site-footer h4 { color: #eef2f7; }
+.site-footer a { color: rgba(226, 233, 243, .74); }
+.site-footer a:hover { color: #84b8ff; }
+.site-footer .brand, .site-footer .brand-name { color: #eef2f7; }
+.site-footer .brand-sub, .site-footer .footer-about { color: rgba(226, 233, 243, .58); }
+.site-footer .footer-bottom { border-top-color: rgba(255, 255, 255, .09); color: rgba(226, 233, 243, .48); }
+.footer-logos { border-top-color: rgba(255, 255, 255, .09); }
+/* the affiliation logos are white artwork: shown as they are on the dark footer */
+.footer-logo img { filter: none; }
+.footer-logo { opacity: .78; }
+.footer-logo:hover, .footer-logo:focus-visible { opacity: 1; }
 
 /* ---------- Lightbox stays dark ---------- */
 .lightbox { background: rgba(16, 22, 32, .9); }
@@ -2193,12 +2194,10 @@ a:hover { color: var(--accent); }
   .tag.event { color: #6ee7b7; }
   .tag.award { color: #fcd34d; }
   .pub-cite mark { background: rgba(255, 196, 0, .28); color: #fff; }
-  .site-footer { box-shadow: inset 0 8px 16px -10px var(--neu-dark), inset 0 1px 0 var(--neu-edge); }
+  :root { --footer-dark: #191e26; }   /* a step darker than the dark page */
+  .site-footer { box-shadow: inset 0 10px 18px -12px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .05); }
   .news-year-label { background: var(--bg); box-shadow: var(--raise-sm); }
   .news-year-label span { background: none; color: var(--accent-ink); }
-  .footer-logo img { filter: none; }
-  .footer-logo { opacity: .78; }
-  .footer-logo:hover, .footer-logo:focus-visible { opacity: 1; }
   .timeline li::before { background: var(--accent); }
   .theme-btn { box-shadow: var(--raise-sm); }
   .icon-link { background: var(--bg); }
