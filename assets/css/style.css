@@ -1794,6 +1794,119 @@ html.pt-arrive .reveal { transition: none !important; }
   .footer-logo.ikkem img { height: 36px; }
 }
 
+/* Compact page header (Research, Publications, News, Gallery): title only, smaller,
+   content follows closely. The decorative spectrum line would be cut off in a header
+   this short, so it is hidden. */
+.page-hero.page-hero-compact { padding: calc(var(--header-h) + 40px) 0 0; }
+.page-hero.page-hero-compact h1 { font-size: clamp(32px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -0.03em; margin: 0; }
+.page-hero-compact .page-hero-spec { display: none; }
+.page-hero-compact + .section { padding-top: 32px; }
+@media (max-width: 760px) {
+  .page-hero.page-hero-compact { padding-top: calc(var(--header-h) + 28px); }
+  .page-hero-compact + .section { padding-top: 24px; }
+}
+/* Lab Tour: a little more room below the large cover photo before the slideshow */
+.page-hero-sm.page-hero-compact + .section { padding-top: 56px; }
+@media (max-width: 760px) { .page-hero-sm.page-hero-compact + .section { padding-top: 36px; } }
+
+/* =========================================================
+   Pinned page title (Research, Publications, News, Gallery): once the page title scrolls
+   under the header, a small glass chip with the page name stays at the top-left.
+   ========================================================= */
+/* Pinned page title: a small glass chip at the top-left, just below the header */
+:root { --pagebar-h: 44px; }   /* space the chip takes below the header (chip + gap) */
+.page-bar {
+  position: fixed; z-index: 49; top: calc(var(--header-h) + 10px);
+  left: max(16px, calc((100% - var(--container)) / 2 + 24px));
+  display: inline-flex; align-items: center; padding: 7px 16px 7px 13px; border-radius: 999px;
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.96); transform-origin: left center; pointer-events: none;
+  transition: opacity .25s ease, transform .4s var(--ease-spring), visibility 0s linear .4s;
+}
+.page-bar::before {   /* bright glass rim, as on the cards */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+.page-bar.show { opacity: 1; visibility: visible; transform: none; transition: opacity .25s ease, transform .4s var(--ease-spring); }
+.page-bar-inner { display: flex; align-items: center; }
+.page-bar-title { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+.page-bar-title::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.site-header.menu-open ~ .page-bar { opacity: 0; visibility: hidden; }
+@media (max-width: 600px) {
+  .page-bar { left: 16px; top: calc(var(--header-h) + 8px); padding: 6px 14px 6px 12px; }
+  .page-bar-title { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .page-bar, .page-bar.show { transition: opacity .2s ease, visibility 0s; transform: none; } }
+
+/* With the bar pinned, sticky side panels and in-page jumps sit below it */
+html.has-pagebar { scroll-padding-top: calc(var(--header-h) + var(--pagebar-h) + 16px); }
+.has-pagebar .toc, .has-pagebar .year-nav, .has-pagebar .news-year-label { top: calc(var(--header-h) + var(--pagebar-h) + 16px); }
+
+/* News: each year sits on a small glass tile (translucent, glossy top, a faint blue glow along the
+   inner bottom edge, bright rim); the digits carry the blue accent gradient */
+.news-year-label {
+  justify-self: start; position: sticky; isolation: isolate; overflow: hidden;
+  padding: 9px 14px 8px; border-radius: 18px; font-size: 30px; line-height: 1; letter-spacing: -0.035em;
+  color: var(--ink); -webkit-text-stroke: 0;
+  background: linear-gradient(150deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .22) 55%, rgba(255, 255, 255, .42) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%); backdrop-filter: blur(18px) saturate(200%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95), inset 1px 0 0 rgba(255, 255, 255, .5),
+    inset 0 -10px 18px -10px rgba(0, 113, 227, .22),
+    0 1px 2px rgba(10, 30, 70, .06), 0 12px 28px -16px rgba(10, 30, 70, .32);
+}
+.news-year-label::before {   /* bright glass rim */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--glass-rim);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+}
+.news-year-label::after {    /* glossy reflection across the upper half */
+  content: ""; position: absolute; left: 6%; right: 6%; top: 2px; height: 46%; z-index: -1; pointer-events: none;
+  border-radius: 14px 14px 40% 40% / 14px 14px 100% 100%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, 0));
+}
+.news-year-label span {
+  display: block; font-variant-numeric: tabular-nums;
+  background: linear-gradient(135deg, #59adff 0%, #0071e3 55%, #0a4fb0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  .news-year-label {
+    background: linear-gradient(150deg, rgba(255, 255, 255, .16) 0%, rgba(255, 255, 255, .04) 55%, rgba(255, 255, 255, .1) 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), inset 1px 0 0 rgba(255, 255, 255, .08),
+      inset 0 -10px 18px -10px rgba(41, 151, 255, .3), 0 12px 28px -16px rgba(0, 0, 0, .75);
+  }
+  .news-year-label::after { background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0)); }
+  .news-year-label span { background: linear-gradient(135deg, #a8d4ff 0%, #4da6ff 50%, #2f86f0 100%); -webkit-background-clip: text; background-clip: text; }
+}
+@media (max-width: 760px) {
+  .news-year-label { position: static; font-size: 24px; padding: 8px 12px 7px; border-radius: 15px; }
+  .news-year-label::after { border-radius: 11px 11px 40% 40% / 11px 11px 100% 100%; }
+}
+
+/* Publications: the search bar sticks below the glass title chip, level with the year list.
+   Once stuck it gets a glass backing so the count stays readable over the cards. The padding
+   is there in both states (with matching negative margins) so nothing shifts when it sticks. */
+.has-pagebar .pub-tools {
+  position: sticky; top: calc(var(--header-h) + var(--pagebar-h) + 16px); z-index: 6;
+  margin: 0 -8px 12px; padding: 8px 14px 8px 8px; border-radius: 30px;
+  transition: background .3s ease, box-shadow .3s ease;
+}
+.has-pagebar .pub-tools.is-stuck {
+  background: var(--glass-bg-strong);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
+}
+@media (max-width: 900px) {
+  .has-pagebar .pub-tools { padding: 8px; border-radius: 28px; gap: 6px 12px; }
+  .has-pagebar .pub-tools .pub-count { padding-left: 10px; }
+}
+
 /* =========================================================
    Neumorphism theme
    One soft, light grey-blue material: everything shares the page colour and is shaped
@@ -1801,12 +1914,11 @@ html.pt-arrive .reveal { transition: none !important; }
    Raised = two outer shadows; pressed / recessed = two inner shadows.
    Shadows alone are too faint to carry state, so every state also changes text:
    selected = blue text + inset; focus = a visible blue outline; links stay blue.
-   Layout, sizes and photos are unchanged; this block only restyles surfaces.
+   Layout and typography follow main exactly (same sizes, gaps, padding, fonts, weights);
+   this block only changes colours, shadows, corner radii and the surface material.
+   Borders keep their width (only their colour changes), so no box changes size.
    ========================================================= */
 :root {
-  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial,
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-
   --bg: #e4e9f0;
   --surface: #e4e9f0;
   --ink: #1b2433;
@@ -1846,8 +1958,8 @@ html.pt-arrive .reveal { transition: none !important; }
   --shadow-sm: var(--raise-sm); --shadow: var(--raise); --shadow-lg: var(--raise-lg);
 }
 
-body { background: var(--bg); color: var(--ink-2); font-family: var(--font-sans); letter-spacing: -0.005em; }
-h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
+body { background: var(--bg); color: var(--ink-2); }
+h1, h2, h3, h4 { color: var(--ink); }
 .bg-fx { display: none; }
 
 /* ---------- Remove the glass layer completely ---------- */
@@ -1876,49 +1988,46 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
 
 /* ---------- Header: a raised strip of the same material ---------- */
 .site-header, .site-header.is-transparent, .site-header.is-scrolled {
-  background: var(--bg); border: 0;
+  background: var(--bg); border-color: transparent;
   box-shadow: 0 1px 0 var(--neu-edge) inset, 0 6px 14px -10px var(--neu-dark);
 }
 .site-header.is-scrolled { box-shadow: 0 1px 0 var(--neu-edge) inset, 0 8px 20px -10px var(--neu-dark); }
-.brand-name { font-weight: 700; }
-.brand-sub { font-weight: 500; color: var(--muted); }
-.nav { gap: 6px; }
-.nav a, .is-transparent .nav a { color: var(--ink-2); font-weight: 500; border-radius: 12px; }
+.brand-sub { color: var(--muted); }
+.nav a, .is-transparent .nav a { color: var(--ink-2); border-radius: 12px; }
 .nav a:hover, .is-transparent .nav a:hover { color: var(--ink); background: transparent; box-shadow: var(--raise-sm); }
 .nav a:active { transform: none; box-shadow: var(--inset-sm); }
-/* selected page: pressed in, blue, bold (not shadow alone) */
+/* selected page: pressed in and blue (not shadow alone) */
 .nav a.active, .is-transparent .nav a.active {
-  color: var(--accent-ink); font-weight: 650; background: transparent; box-shadow: var(--inset-sm);
+  color: var(--accent-ink); background: transparent; box-shadow: var(--inset-sm);
 }
 .nav a.nav-cta, .is-transparent .nav a.nav-cta, .nav a.nav-cta.active {
-  background: var(--primary); color: #fff; font-weight: 600; border-radius: 12px; margin-left: 10px;
+  background: var(--primary); color: #fff; border-radius: 12px;
   box-shadow: 3px 3px 8px var(--neu-dark), -3px -3px 8px var(--neu-light);
 }
 .nav a.nav-cta:hover, .is-transparent .nav a.nav-cta:hover { background: var(--primary-hover); color: #fff; transform: none; }
 .nav a.nav-cta:active { box-shadow: inset 2px 2px 5px rgba(0, 0, 0, .25), inset -2px -2px 5px rgba(255, 255, 255, .15); }
 .nav-toggle, .is-transparent .nav-toggle { color: var(--ink); border-radius: 12px; box-shadow: var(--raise-sm); background: var(--bg); }
 .nav-toggle:active { box-shadow: var(--inset-sm); }
-.theme-btn { background: var(--bg); color: var(--ink-2); box-shadow: var(--raise-sm); margin-left: 4px; }
+.theme-btn { background: var(--bg); color: var(--ink-2); box-shadow: var(--raise-sm); }
 .theme-btn:hover { background: var(--bg); color: var(--accent-ink); }
 .theme-btn:active { transform: none; box-shadow: var(--inset-sm); }
 @media (max-width: 960px) {
   .nav, .nav.open {
-    background: var(--bg); border-radius: var(--r-panel); padding: 14px; gap: 8px;
+    background: var(--bg); border-color: transparent; border-radius: var(--r-panel);
     box-shadow: var(--raise-lg), 0 0 0 1px var(--neu-edge) inset;
   }
   .nav a, .is-transparent .nav a { border-radius: 14px; }
   .nav a.active { background: transparent; color: var(--accent-ink); box-shadow: var(--inset-sm); }
-  .nav a.nav-cta, .is-transparent .nav a.nav-cta { margin: 8px 0 0; border-radius: 14px; }
-  .theme-btn { margin-left: auto; margin-right: 10px; }
-  .toc { background: var(--bg); border: 0; border-radius: var(--r-card); box-shadow: var(--raise); }
+  .nav a.nav-cta, .is-transparent .nav a.nav-cta { border-radius: 14px; }
+  .toc { background: var(--bg); border-color: transparent; border-radius: var(--r-card); box-shadow: var(--raise); }
 }
-.toolbar { background: var(--bg); padding: 18px 0; }
+.toolbar { background: var(--bg); }
 
 /* ---------- Surfaces: cards and panels are raised ---------- */
 .r-card, .person, .pub, .news-card, .inst, .honor, .link-card, .position-card, .pub-mini a.pm,
 .album-grid figure, .carousel-viewport, .pi-card, .profile-card, .address-card, .figure, .hiring-card,
 .stats-card, .scholar-link {
-  background: var(--bg); border: 1px solid var(--neu-edge); box-shadow: var(--raise);
+  background: var(--bg); border-color: var(--neu-edge); box-shadow: var(--raise);
   transition: box-shadow .3s ease, color .2s ease;
 }
 .pi-card, .profile-card, .address-card, .hiring-card, .carousel-viewport, .stats-card { box-shadow: var(--raise-lg); border-radius: var(--r-panel); }
@@ -1945,24 +2054,11 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
 .mosaic figure { border-radius: var(--r-card); box-shadow: var(--raise); background: var(--bg); }
 .lab-cover { border-radius: var(--r-panel); box-shadow: var(--raise-lg); }
 
-/* roomier gaps so neighbouring shadows do not run into each other */
-.research-grid, .research-grid.research-grid-4 { gap: 28px; }
-.people-grid { gap: 26px; }
-.group-block .people-grid.faculty { gap: 30px; }
-.group-block .people-grid.rows { gap: 24px; }
-.inst-grid, .link-grid, .position-cards { gap: 24px; }
-.pub { margin-bottom: 20px; }
-.news-cards, .pub-mini { gap: 18px; }
-.honor-grid { gap: 18px; }
-.album-grid { column-gap: 24px; }
-.album-grid figure { margin-bottom: 24px; }
-.mosaic { gap: 20px; }
-
 /* ---------- Buttons ---------- */
-.btn { border-radius: var(--r-ctl); font-weight: 600; transition: box-shadow .2s ease, color .2s ease, background .2s ease; }
+.btn { border-radius: var(--r-ctl); transition: box-shadow .2s ease, color .2s ease, background .2s ease; }
 .btn:hover { transform: none; }
 .btn-primary, .btn-dark, .hero .btn-primary {
-  background: var(--primary); color: #fff; border: 1px solid transparent;
+  background: var(--primary); color: #fff; border-color: transparent;
   box-shadow: 4px 4px 10px var(--neu-dark), -4px -4px 10px var(--neu-light);
 }
 .btn-primary:hover, .btn-dark:hover, .hero .btn-primary:hover { background: var(--primary-hover); color: #fff; transform: none;
@@ -1971,7 +2067,7 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
 
 /* secondary controls: raised in the page colour; pressed = inset */
 .btn-outline, .btn-ghost, .hero .btn-ghost, .chip, .year-nav-list button, .icon-btn, .back-top, .mini-link, .icon-link {
-  background: var(--bg); color: var(--ink); border: 1px solid var(--neu-edge); box-shadow: var(--raise-sm);
+  background: var(--bg); color: var(--ink); border-color: var(--neu-edge); box-shadow: var(--raise-sm);
   transition: box-shadow .2s ease, color .2s ease;
 }
 .btn-outline:hover, .btn-ghost:hover, .hero .btn-ghost:hover, .chip:hover, .year-nav-list button:hover,
@@ -1980,28 +2076,21 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
 }
 .btn-outline:active, .btn-ghost:active, .chip:active, .year-nav-list button:active, .icon-btn:active,
 .back-top:active, .mini-link:active, .icon-link:active { transform: none; box-shadow: var(--inset-sm); }
-/* selected chip / year: pressed in + blue bold text */
+/* selected chip / year: pressed in + blue text */
 .chip.active, .year-nav-list button.active, .chip.active:hover, .year-nav-list button.active:hover {
-  background: var(--bg); color: var(--accent-ink); font-weight: 700; border-color: transparent; box-shadow: var(--inset);
+  background: var(--bg); color: var(--accent-ink); border-color: transparent; box-shadow: var(--inset);
 }
-.chip { border-radius: 12px; padding: 9px 18px; }
-.chips { gap: 14px; }
-.album-tabs { gap: 14px; }
-.year-nav-list { gap: 12px; }
-.year-nav-list button { border-radius: 12px; padding: 9px 0; }
-.icon-btn { width: 46px; height: 46px; }
-.carousel-arrows { gap: 14px; }
+.chip { border-radius: 12px; }
+.year-nav-list button { border-radius: 12px; }
 .back-top { color: var(--accent-ink); }
-.mini-link { color: var(--accent-ink); border-radius: 10px; padding: 5px 12px; }
-.icon-link { color: var(--accent-ink); width: 30px; height: 30px; }
-.link-arrow, .r-card .link-arrow { color: var(--accent-ink); font-weight: 600; }
+.mini-link { color: var(--accent-ink); border-radius: 10px; }
+.icon-link { color: var(--accent-ink); }
+.link-arrow, .r-card .link-arrow { color: var(--accent-ink); }
 .link-arrow:hover { color: var(--accent); }
-.pub-links { gap: 12px; }
-.person-foot { gap: 12px; }
 
 /* ---------- Inputs: recessed ---------- */
 .search input {
-  background: var(--bg); border: 1px solid transparent; border-radius: var(--r-ctl); box-shadow: var(--inset); color: var(--ink);
+  background: var(--bg); border-color: transparent; border-radius: var(--r-ctl); box-shadow: var(--inset); color: var(--ink);
 }
 .search input::placeholder { color: var(--muted); opacity: 1; }
 .search input:hover { box-shadow: var(--inset); }
@@ -2009,33 +2098,39 @@ h1, h2, h3, h4 { color: var(--ink); font-weight: 700; }
 .search svg { color: var(--muted); z-index: 1; }
 
 /* ---------- Carousel dots: a recessed track; the current one is a blue raised pill ---------- */
-.carousel-dots { gap: 10px; }
-.carousel-dots button::before { background: var(--bg); box-shadow: var(--inset-sm); height: 8px; top: 8px; border-radius: 999px; }
+.carousel-dots button::before { background: var(--bg); box-shadow: var(--inset-sm); border-radius: 999px; }
 .carousel-dots button.active::before { background: var(--accent); box-shadow: 1px 1px 3px var(--neu-dark), -1px -1px 3px var(--neu-light); }
-.carousel-count { color: var(--muted); font-weight: 500; }
+.carousel-count { color: var(--muted); }
 
 /* ---------- Small parts ---------- */
-.tag { background: var(--bg); box-shadow: var(--inset-sm); color: var(--accent-ink); font-weight: 650; padding: 3px 11px; }
+.tag { background: var(--bg); box-shadow: var(--inset-sm); color: var(--accent-ink); }
 .tag.paper { background: var(--bg); color: var(--accent-ink); }
 .tag.event { background: var(--bg); color: #06704f; }
 .tag.award { background: var(--bg); color: #9a4a06; }
-.eyebrow { color: var(--accent-ink); font-weight: 650; }
-.callout { background: var(--bg); border: 0; border-left: 3px solid var(--accent); border-radius: 0 var(--r-card) var(--r-card) 0; box-shadow: var(--inset); }
-.contact-list { gap: 14px; }
-.contact-list li { background: var(--bg); border: 0; border-radius: var(--r-ctl); box-shadow: var(--inset-sm); }
+.eyebrow { color: var(--accent-ink); }
+.callout { background: var(--bg); border-color: transparent; border-radius: 0 var(--r-card) var(--r-card) 0; box-shadow: inset 3px 0 0 var(--accent), var(--inset); }
+.contact-list li { background: var(--bg); border-color: transparent; border-radius: var(--r-ctl); box-shadow: var(--inset-sm); }
 .position-card .ic { background: var(--bg); color: var(--accent-ink); box-shadow: var(--raise-sm); }
 .hiring-card { color: var(--ink-2); }
 .hiring-card h3 { color: var(--ink); }
 .hiring-card a { color: var(--accent-ink); }
-.timeline::before { background: var(--bg); box-shadow: var(--inset-sm); width: 4px; left: 6px; border-radius: 4px; }
-.timeline li::before { background: var(--accent); border: 4px solid var(--bg); box-shadow: var(--raise-sm); }
+.timeline::before { background: var(--neu-dark); border-radius: 4px; }
+.timeline li::before { background: var(--accent); border-color: var(--bg); box-shadow: var(--raise-sm); }
 .pi-facts li::before { background: var(--accent); }
-.toc ol { border-left: 0; box-shadow: inset 2px 0 0 var(--line); }
-.toc li a { border-left: 3px solid transparent; }
-.toc li a.active { border-left-color: var(--accent); color: var(--accent-ink); font-weight: 650; }
-.news-item { border-top: 1px solid var(--line); }
-.news-item:last-child { border-bottom: 1px solid var(--line); }
-.news-year-label { color: var(--muted); -webkit-text-stroke: 0; text-shadow: 1px 1px 0 var(--neu-light); }
+.toc ol { border-left-color: var(--line); }
+.toc li a.active { border-left-color: var(--accent); color: var(--accent-ink); }
+.news-item { border-top-color: var(--line); }
+.news-item:last-child { border-bottom-color: var(--line); }
+
+/* ---------- Pinned page-name chip, News year tiles, stuck Publications search: raised tiles ---------- */
+.page-bar { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--raise); }
+.page-bar::before { content: none; }
+.news-year-label {
+  background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--raise-sm);
+}
+.news-year-label::before, .news-year-label::after { content: none; }
+.news-year-label span { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: var(--accent-ink); }
+.has-pagebar .pub-tools.is-stuck { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: var(--raise); }
 .pub-year-head::after { background: var(--line); }
 .service-list li { border-bottom-color: var(--line); }
 .stat + .stat::before { background: var(--line); }
@@ -2049,16 +2144,16 @@ a:hover { color: var(--accent); }
 
 /* ---------- Footer: the same material, set off by a soft groove ---------- */
 .site-footer {
-  background: var(--bg); color: var(--muted); border-top: 0;
+  background: var(--bg); color: var(--muted); border-top-color: transparent;
   box-shadow: inset 0 8px 14px -10px var(--neu-dark), inset 0 1px 0 var(--neu-edge);
 }
-.site-footer h4 { color: var(--ink); font-weight: 650; }
+.site-footer h4 { color: var(--ink); }
 .site-footer a { color: var(--ink-2); }
 .site-footer a:hover { color: var(--accent-ink); }
 .site-footer .brand, .site-footer .brand-name { color: var(--ink); }
 .site-footer .brand-sub, .site-footer .footer-about { color: var(--muted); }
-.site-footer .footer-bottom { border-top: 1px solid var(--line); color: var(--muted); }
-.footer-logos { border-top: 1px solid var(--line); }
+.site-footer .footer-bottom { border-top-color: var(--line); color: var(--muted); }
+.footer-logos { border-top-color: var(--line); }
 /* the affiliation logos are white artwork: shown dark on the light footer */
 .footer-logo img { filter: brightness(0); }
 .footer-logo { opacity: .62; }
@@ -2099,7 +2194,8 @@ a:hover { color: var(--accent); }
   .tag.award { color: #fcd34d; }
   .pub-cite mark { background: rgba(255, 196, 0, .28); color: #fff; }
   .site-footer { box-shadow: inset 0 8px 16px -10px var(--neu-dark), inset 0 1px 0 var(--neu-edge); }
-  .news-year-label { text-shadow: none; }
+  .news-year-label { background: var(--bg); box-shadow: var(--raise-sm); }
+  .news-year-label span { background: none; color: var(--accent-ink); }
   .footer-logo img { filter: none; }
   .footer-logo { opacity: .78; }
   .footer-logo:hover, .footer-logo:focus-visible { opacity: 1; }
@@ -2113,17 +2209,6 @@ a:hover { color: var(--accent); }
     .nav, .nav.open { background: var(--bg); box-shadow: var(--raise-lg), 0 0 0 1px var(--neu-edge) inset; }
     .nav a.active { background: transparent; color: var(--accent-ink); }
   }
-}
-
-/* ---------- Phones ---------- */
-@media (max-width: 600px) {
-  /* keep the 16px phone padding when the header is in its scrolled / menu-open state too
-     (an older rule for .is-scrolled set 24px and made the group name wrap) */
-  .site-header .container, .site-header.is-scrolled .container { padding: 0 16px; }
-  /* home highlights: eight dots stay on one line beside the arrows */
-  .carousel:not(.lab-intro) .carousel-dots { gap: 8px; flex-wrap: nowrap; }
-  .carousel:not(.lab-intro) .carousel-dots button { width: 16px; }
-  .carousel:not(.lab-intro) .carousel-dots button.active { width: 30px; }
 }
 
 /* ---------- Reduced transparency: nothing is translucent anymore; keep the same look ---------- */
