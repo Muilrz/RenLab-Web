@@ -1,11 +1,13 @@
-# A push to neumorphism re-runs the site deployment (pages.yml) on main, which
-# rebuilds both the live site and the /neumorphism/ preview. Deploying always runs
+# A push to a style preview branch (neumorphism, editorial) re-runs the site deployment
+# (pages.yml) on main, which rebuilds the live site and every preview. Deploying always runs
 # from main, because the github-pages environment only accepts the default branch.
-name: Update neumorphism preview
+# Each branch uses its own copy of this file, so a preview branch needs main merged in
+# before its pushes trigger a deploy.
+name: Update style previews
 
 on:
   push:
-    branches: [neumorphism]
+    branches: [neumorphism, editorial]
 
 permissions:
   actions: write
