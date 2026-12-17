@@ -1,8 +1,9 @@
 # Publishes the site to GitHub Pages:
 #   /               -> main          (the live site)
 #   /neumorphism/   -> neumorphism   (style preview, hidden from search engines)
-# Runs on every push to main. A push to neumorphism starts this same workflow on main
-# (see trigger-pages.yml), so both versions are always rebuilt together.
+#   /editorial/     -> editorial     (style preview, hidden from search engines)
+# Runs on every push to main. A push to a preview branch starts this same workflow on main
+# (see trigger-pages.yml), so all versions are always rebuilt together.
 name: Deploy site
 
 on:
@@ -35,16 +36,24 @@ jobs:
           ref: neumorphism
           path: neumorphism
 
+      - name: Check out editorial
+        uses: actions/checkout@v4
+        with:
+          ref: editorial
+          path: editorial
+
       - name: Assemble site
         run: |
-          mkdir -p _site/neumorphism
           rsync -a --exclude '.git' --exclude '.github' --exclude '.claude' main/ _site/
-          rsync -a --exclude '.git' --exclude '.github' --exclude '.claude' neumorphism/ _site/neumorphism/
-          # keep the preview out of search results
-          for f in _site/neumorphism/*.html; do
-            sed -i 's|<meta charset="utf-8">|<meta charset="utf-8">\n  <meta name="robots" content="noindex, nofollow">|I' "$f"
+          for b in neumorphism editorial; do
+            mkdir -p "_site/$b"
+            rsync -a --exclude '.git' --exclude '.github' --exclude '.claude' "$b/" "_site/$b/"
+            # keep the previews out of search results
+            for f in _site/$b/*.html; do
+              sed -i 's|<meta charset="utf-8">|<meta charset="utf-8">\n  <meta name="robots" content="noindex, nofollow">|I' "$f"
+            done
+            grep -c 'name="robots"' "_site/$b/index.html"
           done
-          grep -c 'name="robots"' _site/neumorphism/index.html
 
       - uses: actions/upload-pages-artifact@v3
         with:
